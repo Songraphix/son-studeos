@@ -38,9 +38,9 @@ h1 { font-weight: var(--w-big); }
 h3, h4 { font-weight: var(--w-small); letter-spacing: -.02em; line-height: 1.15; }
 h2 { font-size: clamp(34px, 4.6vw, 68px); }
 p { text-wrap: pretty; }
-/* Emphasis. *words* in the text files keep the same bold letters and change colour: yellow on dark, blue on light, the book's own colour on a book page, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
-:root { --yellow: #FFD02E; --pop: var(--royal); --pen: #F9C7A6; }
-.front, .hero, .t-midnight, .t-royal { --pop: var(--yellow); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
+/* Emphasis. *words* in the text files keep the same bold letters and change colour: electric blue on dark, royal blue on light, sky on blue, the book's own colour on a book page, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
+:root { --pop: var(--royal); --pen: #F9C7A6; }
+.front, .hero, .t-midnight { --pop: var(--electric); } .t-royal { --pop: var(--sky); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
 .world { --pop: var(--royal); --pen: color-mix(in oklab, var(--royal) 22%, #fff); } .world .t-royal, .world.t-royal { --pop: var(--pop-on, var(--midnight)); --pen: var(--accent-2); } .world .t-midnight { --pop: var(--pop-on, color-mix(in oklab, var(--royal) 82%, #fff)); }
 em { font-style: normal; color: var(--pop); } p em { font-weight: var(--w-title); }
 .p-head em { color: inherit; }
