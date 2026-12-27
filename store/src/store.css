@@ -521,6 +521,10 @@ html { scroll-padding-top: 92px; }
 .price-wait { font-size: 26px; font-weight: var(--w-title); }
 .safe { display: flex; gap: 10px; font-size: 16px; } .safe .star { width: 24px; flex: none; color: var(--royal); } .pop .safe .star { color: var(--pop-on); }
 .price-usd { font-size: 17px; color: var(--soft); }
+/* The dollar price sits beside the cedi price, lighter and quieter. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.usd { font-size: 1em; font-weight: 400; white-space: nowrap; margin-left: .3em; color: color-mix(in srgb, currentColor 74%, transparent); } .price:has(.usd) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px .2em; } .price .usd { font-size: .5em; letter-spacing: -.02em; margin: 0; }
+.tile.t-royal:not(.pop) .usd { color: color-mix(in srgb, currentColor 96%, transparent); } /* white on red has little contrast to spare, so here the lighter weight does the muting */
 .kit-note { font-size: 14px; color: var(--soft); border-top: 1px solid #0002; padding-top: 12px; }
 .kit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 28px; }
 .kit-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 460px; }

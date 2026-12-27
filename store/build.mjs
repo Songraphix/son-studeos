@@ -71,8 +71,11 @@ const money = p => p.price == null ? '' : new Intl.NumberFormat('en-US', { style
 // Buyers pay on Selar. Its links get "quickcheckout=1", which skips Selar's own product page.
 const checkout = p => { if (!/^https:\/\/([\w-]+\.)*selar\.(com|co)\//.test(p.checkoutUrl || '')) return p.checkoutUrl; const u = new URL(p.checkoutUrl); u.searchParams.set('quickcheckout', '1'); return u.href; };
 const abroad = p => p.priceUsd ? `Outside Ghana, it costs $${p.priceUsd}` : null;
+// Both prices side by side: cedis first, dollars muted. Returns HTML.
+const both = p => p.price == null ? '' : `${money(p)}${p.priceUsd ? ` <small class="usd"><span class="sr">or </span>$${p.priceUsd}</small>` : ''}`;
+const priceBlock = p => `<p class="price">${both(p)}</p>${p.priceUsd ? '<p class="price-usd">The dollar price is for buyers outside Ghana.</p>' : ''}`;
 const payLine = p => p.status !== 'live' ? '' : [abroad(p), "Pay with mobile money or card on Selar's secure page"].filter(Boolean).map(x => `${x}.`).join(' ');
-const state = p => p.status === 'live' ? money(p) : p.status === 'coming-soon' ? (p.price == null ? 'Coming soon' : `Coming soon, ${money(p)}`) : p.price == null ? 'Draft' : `${money(p)}, draft`;
+const state = p => p.status === 'live' ? both(p) : p.status === 'coming-soon' ? (p.price == null ? 'Coming soon' : `Coming soon, ${both(p)}`) : p.price == null ? 'Draft' : `Draft, ${both(p)}`; // HTML
 const mail = (subject, body = '') => `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
 // Opens WhatsApp with the message already typed. The buyer still presses send.
 const wa = text => `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -204,7 +207,7 @@ const tile = (p, h) => `<article class="tile t-${p.theme || 'midnight'} k-${p.ty
   <div class="tile-text">
     <${h} class="tile-title"><a href="${p.url}">${esc(p.title)}</a></${h}>
     <p>${esc(p.oneLiner)}</p>
-    <p class="tile-meta"><span>${esc(p.category.label.replace(/s$/, ''))}</span><span>${esc(state(p))}</span></p>
+    <p class="tile-meta"><span>${esc(p.category.label.replace(/s$/, ''))}</span><span>${state(p)}</span></p>
     <span class="btn small" aria-hidden="true">See ${p.type === 'book' ? 'the book' : 'the templates'}${arrow}</span>
   </div>
   <div class="tile-art">${art(p, { name: true })}</div>
@@ -236,7 +239,7 @@ const offer = p => { const items = p.stack?.items || []; let f = 0; return `<sec
   <h2>${words(p.stack?.title || (p.includes?.length ? 'Everything you get' : `Get ${p.title}`))}</h2>
   <div class="ticket"><div class="ticket-main">
   ${items.length ? `<svg width="0" height="0" class="defs" aria-hidden="true">${items.map((x, i) => x.art && x.art !== 'book' && !x.art.startsWith('preview') ? kitSymbol(`kit-${i}`, x, founder.name) : '').join('')}</svg><ol class="kit-list">${items.map((x, i) => `<li class="${x.file ? `k-${f++ % 5}` : 'k-page'}"><div class="kit-art">${shape('circle')}${kitArt(p, x, i)}</div><div class="kit-text">${x.tag ? `<p class="kit-tag">${esc(x.tag)}</p>` : ''}<h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div></li>`).join('')}</ol>` : p.includes?.length ? list(p.includes) : `<p>${esc(p.oneLiner)}</p>`}${p.guarantee ? `<p class="promise">${esc(p.guarantee)}</p>` : ''}</div>
-  <div class="ticket-stub">${p.status === 'coming-soon' ? `${p.price != null ? `<p class="price">${money(p)}</p>${abroad(p) ? `<p class="price-usd">${abroad(p)}</p>` : ''}` : ''}` + (p.launch ? `<h3>${esc(p.launch.title)}</h3><p>${esc(p.launch.line)}</p>` : '') : p.price != null ? `<p class="price">${money(p)}</p>${abroad(p) ? `<p class="price-usd">${abroad(p)}</p>` : ''}` : '<p class="price-wait">Price to be set</p>'}${buy({ ...p, price: null }, '', true)}${reassure(p)}${config.whatsapp ? `<p class="ask">${waLink(`Hi Joseph, I have a question about ${p.title}.`, 'Ask a question on WhatsApp')}</p>` : ''}${p.status === 'draft' ? '<p class="kit-note">Preview only. The button works once the Selar link is added.</p>' : ''}</div>
+  <div class="ticket-stub">${p.status === 'coming-soon' ? `${p.price != null ? `${priceBlock(p)}` : ''}` + (p.launch ? `<h3>${esc(p.launch.title)}</h3><p>${esc(p.launch.line)}</p>` : '') : p.price != null ? `${priceBlock(p)}` : '<p class="price-wait">Price to be set</p>'}${buy({ ...p, price: null }, '', true)}${reassure(p)}${config.whatsapp ? `<p class="ask">${waLink(`Hi Joseph, I have a question about ${p.title}.`, 'Ask a question on WhatsApp')}</p>` : ''}${p.status === 'draft' ? '<p class="kit-note">Preview only. The button works once the Selar link is added.</p>' : ''}</div>
   </div></div></section>`; };
 const push = (p, x, cls) => x?.title ? `<section class="${cls} panel"><div><h2>${words(x.title)}</h2><p class="lede">${esc(x.line)}</p>${buy(p)}</div>${cls.includes('close') ? `<div class="close-art">${art(p)}</div>` : ''}</section>` : '';
 // Other products stay small here, so this page keeps selling its own.
@@ -323,7 +326,7 @@ for (const p of [...products, ...(onSale ? [onSale] : [])]) {
   </div>
   <div class="p-art">${art(p, { eager: true, name: true })}</div>
 </div></section>
-<dl class="facts wrap">${Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<dl class="facts wrap">${Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Price' ? both(p) : esc(v)}</dd></div>`).join('')}</dl>
 ${p.problem?.title && p.problem.body?.length ? `<section class="problem panel"><h2>${words(p.problem.title)}</h2><div>${p.problem.body.map(x => `<p>${rich(x)}</p>`).join('')}</div></section>` : ''}
 ${inside ? `<section class="deck inside" data-deck><div class="deck-stage wrap"><h2>${words(inside.title || "What's inside")}</h2><ol>${inside.items.map(i => `<li>${hook(i)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p>${credit(i)}</li>`).join('')}</ol></div></section>` : ''}
 ${p.rungs ? `<section class="rungs wrap"><h2>${words(p.rungs.title)}</h2>${p.rungs.line ? `<p class="lede">${esc(p.rungs.line)}</p>` : ''}<ol>${p.rungs.items.map(x => `<li><b>${esc(x.tag)}</b><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol></section>` : ''}
@@ -341,7 +344,7 @@ ${push(p, p.close, 'close t-royal')}
 ${creditNote(p.thinkers)}
 </div>
 ${related.length ? `<section class="related wrap"><h2>Also in the store</h2><ul>${related.map(mini).join('')}</ul></section>` : ''}
-${`<div class="sticky${skin(p).cls}"${skin(p).css} data-sticky inert><p><b>${esc(p.title)}</b><span>${esc(p.status === 'draft' ? (p.price == null ? 'Digital book' : money(p)) : state(p))}</span></p>${buy({ ...p, price: null }, 'small')}</div>`}`
+${`<div class="sticky${skin(p).cls}"${skin(p).css} data-sticky inert><p><b>${esc(p.title)}</b><span>${p.price == null ? (p.status === 'draft' ? 'Digital book' : state(p)) : both(p)}</span></p>${buy({ ...p, price: null }, 'small')}</div>`}`
   });
 }
 
@@ -368,7 +371,7 @@ for (const p of products.filter(p => drafts || p.status === 'live')) {
 <section class="then wrap"><h2>${words('Three things *to do now*')}</h2><ol>${steps.map(([n, x], i) => `<li><b>${i + 1}</b><h3>${n}</h3><p>${esc(x)}</p></li>`).join('')}</ol></section>
 ${config.telegram || drafts ? `<section class="nudge panel t-royal"><div><h2>${words('Join the group *on Telegram*')}</h2><p class="lede">Joseph shares resources there, and you hear about new books first.</p>${config.telegram ? btn(config.telegram, 'Join on Telegram') : `<span class="btn">Join on Telegram${arrow}</span>`}</div></section>` : ''}
 </div>
-${next ? `<div class="page${skin(next).cls}"${skin(next).css}><section class="next" aria-labelledby="next-h"><div class="next-art t-royal">${art(next)}</div><div class="next-text"><p class="kit-tag">Goes well with your book</p><h2 id="next-h">${esc(next.title)}</h2><p class="lede">${esc(t.nextLine || next.oneLiner)}</p>${next.price != null ? `<p class="price">${money(next)}</p>${abroad(next) ? `<p class="price-usd">${abroad(next)}</p>` : ''}` : ''}<div class="p-act">${next.status === 'live' ? buy({ ...next, price: null }) : `<span class="btn">${esc(label({ ...next, price: null }))}${arrow}</span>`}<a class="text-link" href="${next.url}">See what's inside</a></div></div></section></div>` : ''}`
+${next ? `<div class="page${skin(next).cls}"${skin(next).css}><section class="next" aria-labelledby="next-h"><div class="next-art t-royal">${art(next)}</div><div class="next-text"><p class="kit-tag">Goes well with your book</p><h2 id="next-h">${esc(next.title)}</h2><p class="lede">${esc(t.nextLine || next.oneLiner)}</p>${next.price != null ? `${priceBlock(next)}` : ''}<div class="p-act">${next.status === 'live' ? buy({ ...next, price: null }) : `<span class="btn">${esc(label({ ...next, price: null }))}${arrow}</span>`}<a class="text-link" href="${next.url}">See what's inside</a></div></div></section></div>` : ''}`
   });
 }
 
@@ -399,7 +402,7 @@ page('/facts/', {
 ${[['Name', config.name], ['Run by', `${founder.name}, ${founder.role.toLowerCase()}`], ['Based in', `${founder.city}, ${founder.country}`], ['Sells', config.categories.map(c => c.label).join(', ')], ['Format', 'Digital downloads'], ['Does not sell', 'Printed books or shipped goods'], ...policyRows.map(([l, k]) => [l, policies[k].short]), ['Email', config.contactEmail], ...(config.whatsapp ? [['WhatsApp', waShown]] : []), ...[['Phone', 'phone'], ['Address', 'address'], ['Legal status', 'status']].filter(([, k]) => config.legal?.[k]).map(([l, k]) => [l, config.legal[k]])].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}
 </tbody></table>
 <table><caption>Products</caption><thead><tr><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Price or status</th></tr></thead><tbody>
-${products.map(p => `<tr><td><a href="${p.url}">${esc(p.title)}</a></td><td>${esc(p.category.label.replace(/s$/, ''))}</td><td>${esc(state(p))}</td></tr>`).join('')}
+${products.map(p => `<tr><td><a href="${p.url}">${esc(p.title)}</a></td><td>${esc(p.category.label.replace(/s$/, ''))}</td><td>${state(p)}</td></tr>`).join('')}
 </tbody></table><p>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>.</p></article>`
 });
 page('/help/', {
