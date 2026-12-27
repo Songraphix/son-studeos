@@ -106,7 +106,7 @@ const formOf = p => p.shape || (p.slug === config.featured ? 'star' : { canva: '
 const art = (p, o = {}) => `<div class="stand">${shape(o.form || formOf(p))}<div class="lean">${object(p, o)}</div></div>`;
 // Many circles, one star. The star follows the pointer.
 // Each word in its own span, so a line can move word by word. Spaces stay, so search and screen readers read it as normal text.
-// Marks in the text files: *words* turn into the serif in colour, ==words== get a highlighter stroke.
+// Marks in the text files: *words* keep the font and change colour, ==words== get a highlighter stroke.
 const rich = t => esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 const words = s => { const t = s.replace(/\*([^*]+)\*/g, (m, x) => x.split(' ').map(w => `*${w}*`).join(' ')); const l = t.split(' '); return l.map((w, i) => `<span class="w" style="--i:${i};--n:${l.length}"><span>${rich(w)}</span></span>`).join(' '); };
 const row = `<div class="row" aria-hidden="true">${Array(12).fill(`<i>${star()}</i>`).join('')}</div>`;
@@ -167,7 +167,6 @@ ${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hre
 <meta name="theme-color" content="#0F111D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/AlanSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/InstrumentSerif-400i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">${bare ? `<link rel="stylesheet" href="${coCss}">` : ''}
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': [org, person, ...graph] })}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>

@@ -1,7 +1,4 @@
 @font-face { font-family: "Alan Sans"; font-weight: 300 900; src: url(/assets/fonts/AlanSans.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url(/assets/fonts/InstrumentSerif-400.woff2) format("woff2"); font-display: swap; }
-
-@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(/assets/fonts/InstrumentSerif-400i.woff2) format("woff2"); font-display: swap; }
 /* KraitiveSon palette. Black and ivory carry the page; ember, royal and sky take turns. */
 :root {
   --midnight: #0F111D; --navy: #171C2A; --royal: #0F45DA; --electric: #0176FD; --ember: #ED6C25;
@@ -41,13 +38,12 @@ h1 { font-weight: var(--w-big); }
 h3, h4 { font-weight: var(--w-small); letter-spacing: -.02em; line-height: 1.15; }
 h2 { font-size: clamp(34px, 4.6vw, 68px); }
 p { text-wrap: pretty; }
-/* Emphasis. *words* in the text files become the serif italic in colour, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
-:root { --pop: #CC4E0C; --pen: #F9C7A6; }
-.front, .hero, .t-midnight { --pop: var(--ember); } .t-royal { --pop: var(--sky); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
+/* Emphasis. *words* in the text files keep the same bold letters and change colour: yellow on dark, blue on light, the book's own colour on a book page, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
+:root { --yellow: #FFD02E; --pop: var(--royal); --pen: #F9C7A6; }
+.front, .hero, .t-midnight, .t-royal { --pop: var(--yellow); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
 .world { --pop: var(--royal); --pen: color-mix(in oklab, var(--royal) 22%, #fff); } .world .t-royal, .world.t-royal { --pop: var(--pop-on, var(--midnight)); --pen: var(--accent-2); } .world .t-midnight { --pop: var(--pop-on, color-mix(in oklab, var(--royal) 82%, #fff)); }
-em { font: italic 400 1.16em/.8 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; color: var(--pop); }
-.maker em { font-size: 1em; }
-.p-head em { color: inherit; font-size: 1.24em; } .problem p em { font-size: 1.28em; }
+em { font-style: normal; color: var(--pop); } p em { font-weight: var(--w-title); }
+.p-head em { color: inherit; }
 mark { color: inherit; padding: .04em .22em .1em; margin-inline: -.1em; border-radius: .3em; background: linear-gradient(var(--pen) 0 0) 0 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @supports (animation-timeline: view()) { @media screen and (prefers-reduced-motion: no-preference) {
   mark { animation: draw linear both; animation-timeline: view(); animation-range: cover 14% cover 34%; }
@@ -161,7 +157,7 @@ html { scroll-padding-top: 92px; }
 .front { background: var(--midnight); color: var(--ivory); border-radius: 0 0 calc(var(--r) + var(--gut)) calc(var(--r) + var(--gut)); }
 .front-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: var(--gut); padding: clamp(28px, 3.6vw, 68px) var(--gut) var(--gut); max-width: 1920px; margin: auto; --arch: calc((min(100vw, 1920px) - 3 * var(--gut)) / 4); }
 .front-text { --ink: var(--ivory); --soft: var(--slate-300); grid-column: 1 / 3; align-self: center; padding: clamp(16px, 1.6vw, 32px) var(--pin) clamp(28px, 2.6vw, 48px); }
-.front h1 { font-size: clamp(42px, 5.3vw, 104px); line-height: .92; letter-spacing: -.032em; }
+.front h1 { font-size: clamp(42px, 5.3vw, 104px); line-height: .92; letter-spacing: -.018em; }
 .front .lede { margin: 28px 0 34px; max-width: 27em; text-wrap: balance; }
 .win { background: var(--bg); color: var(--ink); position: relative; overflow: clip; text-decoration: none; border-radius: var(--r); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.8vw, 32px); }
 .win h2 { font-size: clamp(30px, 3vw, 52px); font-weight: var(--w-title); display: flex; align-items: center; gap: 12px; }
@@ -180,7 +176,7 @@ html { scroll-padding-top: 92px; }
 @media (hover: hover) { .win:hover .arrow { translate: 6px 0; } }
 .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; padding: clamp(32px, 5vw, 80px) var(--edge) 0; max-width: 1920px; margin-inline: auto; align-items: end; }
 .hero-text { padding-bottom: clamp(56px, 8vw, 120px); align-self: center; }
-.hero h1 { font-size: clamp(48px, 8.1vw, 156px); line-height: .92; letter-spacing: -.032em; }
+.hero h1 { font-size: clamp(48px, 8.1vw, 156px); line-height: .92; letter-spacing: -.018em; }
 .hero .lede { margin: 28px 0 34px; }
 .lost .hero-in { min-height: 62vh; }
 .lost { border-radius: 0 0 calc(var(--r) + var(--gut)) calc(var(--r) + var(--gut)); }
@@ -324,7 +320,7 @@ html { scroll-padding-top: 92px; }
 /* maker */
 .maker { background: var(--bg); color: var(--ink); }
 .maker-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col); row-gap: 40px; align-items: end; max-width: 1920px; margin: auto; padding: var(--gap) var(--pin); }
-.maker blockquote { font: 400 clamp(38px, 5.2vw, 84px)/1.02 "Instrument Serif", serif; letter-spacing: -.02em; text-wrap: balance; }
+.maker blockquote { font-size: clamp(32px, 4.3vw, 68px); font-weight: var(--w-title); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
 .maker p { color: var(--soft); margin-bottom: 10px; }
 .maker .text-link { color: var(--ink); }
 
@@ -354,7 +350,7 @@ html { scroll-padding-top: 92px; }
 .p-text { position: relative; z-index: 1; padding-bottom: clamp(56px, 7vw, 110px); }
 .crumb { font-size: 16px; color: var(--soft); margin-bottom: clamp(28px, 4vw, 56px); }
 .crumb a { text-underline-offset: 4px; display: inline-block; padding: 6px 0; }
-.p-hero h1 { font-size: clamp(46px, 6.4vw, 116px); line-height: .92; letter-spacing: -.032em; }
+.p-hero h1 { font-size: clamp(46px, 6.4vw, 116px); line-height: .92; letter-spacing: -.018em; }
 .p-head { font-size: clamp(23px, 2.2vw, 34px); font-weight: var(--w-small); line-height: 1.18; letter-spacing: -.02em; margin: 28px 0 14px; max-width: 19em; text-wrap: balance; }
 .p-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 34px; }
 .fine { font-size: 16px; color: var(--soft); margin-top: 16px; }
@@ -438,7 +434,7 @@ html { scroll-padding-top: 92px; }
 .deck.on li::before { content: none; } .deck.on li > span { display: none; } .deck.on li > div:not(.deck-no) { display: contents; }
 .deck.on li :is(h3, h4), .deck.on li:hover :is(h3, h4) { color: var(--ink); animation: none; font-size: clamp(21px, 1.8vw, 28px); font-weight: var(--w-title); margin: 0 0 8px; }
 .deck.on li p, .deck.on li:hover p { color: var(--soft); font-size: clamp(17px, 1.35vw, 21px); max-width: 30em; }
-.deck.on li p.hook, .deck.on li:hover p.hook { display: block; margin-block: auto; padding-block: 18px; color: var(--ink); max-width: 11em; font: 400 clamp(36px, 4.7vw, 76px)/1 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.deck.on li p.hook, .deck.on li:hover p.hook { display: block; margin-block: auto; padding-block: 18px; color: var(--ink); max-width: 11em; font-size: clamp(30px, 3.7vw, 58px); font-weight: var(--w-title); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
 .deck-no { position: relative; display: grid; place-items: center; width: clamp(64px, 6vw, 92px); aspect-ratio: 1; margin: -6px 0 0 -8px; flex: none; }
 .deck-no .star { grid-area: 1 / 1; color: var(--shape); transition: rotate 1.2s var(--glide); rotate: -72deg; } .deck-no b { grid-area: 1 / 1; z-index: 1; font-weight: var(--w-title); font-size: clamp(20px, 1.8vw, 28px); } .now .deck-no .star { rotate: 0deg; }
 .deck:not(.on) .deck-no { display: none; }
@@ -478,7 +474,7 @@ html { scroll-padding-top: 92px; }
 
 /* Whose idea it is. On a card the person arrives last, after the chapter has made its point. */
 .by { display: flex; align-items: center; gap: 14px; color: var(--ink); }
-.by i { flex: none; width: 52px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--shape); color: var(--ink); font: 400 24px/1 "Instrument Serif", Georgia, serif; }
+.by i { flex: none; width: 52px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--shape); color: var(--ink); font-size: 20px; font-weight: var(--w-title); line-height: 1; font-style: normal; }
 .by b, .by span span { display: block; line-height: 1.3; } .by b { font-weight: var(--w-title); } .by span span { color: var(--soft); font-size: 16px; }
 .inside li .by { grid-column: 2; --shape: var(--sand); margin-top: 8px; }
 .deck.on li .by { margin-top: clamp(16px, 2vw, 26px); padding-top: clamp(14px, 1.6vw, 22px); border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); --shape: color-mix(in srgb, var(--ink) 14%, transparent); }
@@ -502,7 +498,7 @@ html { scroll-padding-top: 92px; }
 .fit li .star { position: absolute; left: 0; top: 14px; width: 28px; color: var(--ember); }
 .fit .not li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--soft); }
 .reviews { display: grid; gap: 48px; padding-block: var(--gap); }
-.reviews blockquote { font: 400 clamp(28px, 3.4vw, 52px)/1.1 "Instrument Serif", serif; max-width: 22em; }
+.reviews blockquote { font-size: clamp(24px, 2.8vw, 42px); font-weight: var(--w-title); line-height: 1.15; letter-spacing: -.025em; max-width: 22em; }
 .reviews figcaption { margin-top: 14px; font-weight: var(--w-title); }
 /* The offer: white ticket on the book's colour, so the price and the button have the strongest contrast on the page. */
 .offer { background: var(--bg); overflow: clip; }
@@ -610,7 +606,7 @@ html { scroll-padding-top: 92px; }
 /* plain pages */
 .cat-head { background: var(--bg); color: var(--ink); padding-block: clamp(32px, 5vw, 80px) clamp(48px, 5vw, 80px); border-radius: 0 0 calc(var(--r) + var(--gut)) calc(var(--r) + var(--gut)); margin-bottom: var(--gut); }
 .cat-head .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col); row-gap: 24px; align-items: end; }
-.cat-head h1, .prose h1 { font-size: clamp(46px, 7.4vw, 118px); line-height: .94; letter-spacing: -.032em; }
+.cat-head h1, .prose h1 { font-size: clamp(46px, 7.4vw, 118px); line-height: .94; letter-spacing: -.018em; }
 .prose { padding-block: clamp(48px, 7vw, 110px) var(--gap); }
 .prose h1 { max-width: 11em; margin-bottom: 36px; }
 .prose h2 { font-size: clamp(28px, 2.8vw, 40px); margin: 64px 0 16px; }
@@ -709,7 +705,6 @@ tbody th { width: 34%; }
 .world.pop, .pop :is(.t-royal, .t-midnight, .t-sky, .t-pop), .world.pop.t-royal { --btn: var(--pop-on); --btn-ink: var(--midnight); --btn-hover: color-mix(in oklab, var(--pop-on) 78%, #fff); --btn-hover-ink: var(--midnight); --ring: #fff; --pen: var(--pop-on); }
 .pop .p-hero, .world.pop:is(.tile, li) { --shape: var(--pop-on); --shape-on: color-mix(in oklab, var(--pop-on) 82%, #fff); }
 .pop mark { color: var(--midnight); margin-inline: -.1em .04em; }
-.pop :is(.deck, .fit, .faq, .rungs) h2 em { color: var(--midnight); background: linear-gradient(transparent 56%, var(--pop-on) 56% 92%, transparent 92%); padding: .1em .15em .12em; margin-inline: -.13em; }
 .pop .problem { --pen: var(--pop-on); }
 .pop .after { background: var(--pop-on); color: var(--midnight); --pen: #fff; }
 .pop :is(.fit, .faq summary, .deck-ctl nav) .star { color: var(--pop-on); }
