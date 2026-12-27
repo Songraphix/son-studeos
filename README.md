@@ -33,7 +33,7 @@ node check.mjs
 
 It needs Node 22 or newer and nothing else.
 
-Cloudflare Pages settings: root directory `store`, build command `npm run deploy-build`, output folder `dist`.
+Cloudflare Pages project `son-studeos`: root directory `store`, build command `npm run deploy-build`, output folder `dist`.
 
 ## Never put these here
 
