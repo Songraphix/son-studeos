@@ -21,7 +21,7 @@
       "full": [
         "You pay on Selar, the company that runs our checkout. In Ghana you can use mobile money or a card. From other countries you can pay by card in dollars. This store never sees your PIN or card number.",
         "Prices on this site are in Ghana cedis. If you pay in another currency, Selar shows you the full amount before you pay. Your bank may add its own fee.",
-        "Selar shares your name, email, phone number and order with us. We use them to deliver what you bought and to help if something goes wrong. We also email you tips on using it and tell you about related products. Every email has an unsubscribe link, and you can ask us to stop at any time. We don't sell your details."
+        "Selar shares your name, email, phone number and order with us. We use them to deliver what you bought and to help you use it, which can include one or two short emails. We send tips and news about other products only if you ask for them, and you can stop at any time. We don't sell your details."
       ]
     },
     "delivery": {
@@ -155,7 +155,7 @@
       {
         "title": "When you *buy something*",
         "body": [
-          "You pay on Selar, not here. We never see your PIN or card number. Selar gives us your name, email, phone number and order, so we can send what you bought and help you. Selar has its own privacy policy."
+          "You pay on Selar, not here. We never see your PIN or card number. Selar gives us your name, email, phone number and order, so we can send what you bought and help you use it. Selar has its own privacy policy."
         ]
       },
       {
@@ -167,7 +167,7 @@
       {
         "title": "Tips *and news*",
         "body": [
-          "If you got a free book, we send you tips and news only if you ticked that box. Changed your mind? Write to support@sonstudeos.com and we'll stop."
+          "We send you tips and news only if you ask for them, such as by ticking the box when you get a free book. Buying something doesn't sign you up. Changed your mind? Write to support@sonstudeos.com and we'll stop."
         ]
       },
       {
