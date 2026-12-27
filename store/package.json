@@ -1,0 +1,15 @@
+{
+  "name": "son-studeos-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --drafts",
+    "check": "node check.mjs",
+    "serve": "node serve.mjs",
+    "publish-site": "node publish.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

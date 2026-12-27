@@ -1,0 +1,137 @@
+{
+  "name": "Son Studeos Store",
+  "studio": "Son Studeos",
+  "siteUrl": "https://store.sonstudeos.com",
+  "description": "Son Studeos Store sells books and design templates by Joseph Digba, a brand strategist and designer in Accra, Ghana.",
+  "founder": {
+    "name": "Joseph Digba",
+    "role": "Brand strategist and designer",
+    "city": "Accra",
+    "country": "Ghana",
+    "portfolio": "https://kraitiveson.vercel.app"
+  },
+  "contactEmail": "support@sonstudeos.com",
+  "whatsapp": "233552203162",
+  "social": [],
+  "telegram": null,
+  "featured": "the-irreplaceable-staff",
+  "policies": {
+    "payment": {
+      "short": "Pay with mobile money or card on Selar's secure page, in Ghana cedis or in dollars.",
+      "full": [
+        "You pay on Selar, the company that runs our checkout. In Ghana you can use mobile money or a card. From other countries you can pay by card in dollars. This store never sees your PIN or card number.",
+        "Prices on this site are in Ghana cedis. If you pay in another currency, Selar shows you the full amount before you pay. Your bank may add its own fee.",
+        "Selar shares your name, email, phone number and order with us. We use them to deliver what you bought and to help if something goes wrong. We also email you tips on using it and tell you about related products. Every email has an unsubscribe link, and you can ask us to stop at any time. We don't sell your details."
+      ]
+    },
+    "delivery": {
+      "short": "Your file comes by email right after you pay.",
+      "full": [
+        "Everything here is a digital file, so nothing is shipped. After you pay, Selar sends it to the email address you paid with.",
+        "No email? Check your spam folder first. Then write to support@sonstudeos.com with the email address you paid with, and we'll send your file within two working days."
+      ]
+    },
+    "refund": {
+      "short": "Not right for you? Get your money back within 30 days.",
+      "full": [
+        "You have 30 days from the day you buy. If the product isn't right for you, write to support@sonstudeos.com with the email address you paid with. You'll get the full amount back, and you don't have to give a reason.",
+        "The money goes back the way you paid. It usually arrives 3 to 10 working days after we send it. Once you're refunded, please delete the file.",
+        "If your file is faulty or you were charged twice, tell us within a year of buying and we'll fix it or refund you.",
+        "This policy doesn't take away any right you have under Ghana's Electronic Transactions Act, 2008 (Act 772)."
+      ]
+    },
+    "licence": {
+      "short": "Books are for one reader. Templates are for your own work and your clients' work.",
+      "full": [
+        "Books: your copy is for you. Read it on all your devices and print a copy for yourself. You can quote short parts if you name the book and the author. Please don't share the file, post it online or sell it. Buying for a team? Write to us first.",
+        "Templates: use them in your own work and in work you make for clients, as many times as you like. You can sell the finished design. You can't sell, share or give away the template file itself, even if you've changed it.",
+        "Joseph Digba keeps the copyright in every product."
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "books",
+      "type": "book",
+      "label": "Books",
+      "title": "Books by Joseph Digba",
+      "intro": "Books on work and business by Joseph Digba, a brand strategist and designer in Accra. The first, The Irreplaceable Staff, is coming soon.",
+      "bench": "More books are being written."
+    },
+    {
+      "id": "canva-templates",
+      "type": "canva",
+      "label": "Canva templates",
+      "title": "Canva templates by Son Studeos",
+      "intro": "Designs you open and edit in Canva, in your browser or on your phone. Pick by the job you have to finish, then change the words, photos and colours.",
+      "bench": "Designs you can edit in your browser or on your phone. The first ones are on the way."
+    },
+    {
+      "id": "photoshop-templates",
+      "type": "photoshop",
+      "label": "Photoshop templates",
+      "title": "Photoshop templates by Son Studeos",
+      "intro": "Layered PSD files for people who already work in Photoshop. Check the file list on each page, then open the layers and make the design yours.",
+      "bench": "Layered files for people who want full control. The first ones are on the way."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the store sell?",
+      "a": "Books, Canva templates and Photoshop templates. They are all digital, so nothing is shipped to you."
+    },
+    {
+      "q": "Can I buy something today?",
+      "a": "Not yet. The first book, The Irreplaceable Staff, is coming soon. You can join its launch list from the book page."
+    },
+    {
+      "q": "Do I need Photoshop to use the Canva templates?",
+      "a": "No. Canva templates open in Canva. Photoshop templates are PSD files and need Adobe Photoshop. Each product page says which one you are looking at."
+    },
+    {
+      "q": "Can I see what's inside before I buy?",
+      "a": "Yes. Each product page lists what's inside, who it's for and who should skip it."
+    },
+    {
+      "q": "Who makes the products?",
+      "a": "Joseph Digba, a brand strategist and designer in Accra, Ghana. Son Studeos is his agency."
+    }
+  ],
+  "home": {
+    "title": "Son Studeos Store: Books, Canva and Photoshop Templates",
+    "desc": "Son Studeos Store has books on work and business, plus Canva and Photoshop templates, by Joseph Digba, a brand strategist and designer in Accra, Ghana.",
+    "h1": "Books to *learn* from. Templates to *start* from.",
+    "lede": "Books on work and business, plus Canva and Photoshop templates you can edit. Made by Joseph Digba, a brand strategist and designer in Accra. The first book is coming soon.",
+    "cta": "Browse the store",
+    "windows": {
+      "book": "Practical books on work and running a business.",
+      "canva": "Coming soon. Change the words, photos and colours in Canva.",
+      "photoshop": "Coming soon. Layered PSD files you can edit in Photoshop."
+    },
+    "shopTitle": "What's *in the store*",
+    "shopLine": "Each product page shows what's inside and who should skip it. Anything marked coming soon is not on sale yet.",
+    "chooserTitle": "*Which one* do you need?",
+    "stepsTitle": "How the store works",
+    "steps": [
+      {
+        "name": "Choose a type",
+        "text": "Start with books, Canva templates or Photoshop templates."
+      },
+      {
+        "name": "Read its page",
+        "text": "Check what's inside and who it's for before you decide."
+      },
+      {
+        "name": "Get your copy",
+        "text": "Buy it if it's on sale. If it's coming soon, ask for an email when it's out."
+      }
+    ],
+    "quote": "I don't just make things look good. I make the *message clearer.*",
+    "maker": "Joseph Digba is a brand strategist and designer, and Son Studeos is his agency. He started learning design on his phone with PixelLab and YouTube tutorials. His first paid design was a flyer for a friend's preorder and delivery business."
+  },
+  "legal": {
+    "status": null,
+    "phone": null,
+    "address": null
+  }
+}

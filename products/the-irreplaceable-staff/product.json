@@ -1,0 +1,288 @@
+{
+  "status": "coming-soon",
+  "type": "book",
+  "title": "The Irreplaceable Staff",
+  "titleMarked": "The *Irreplaceable* Staff",
+  "subtitle": "How to Become AI-Irreplaceable at Work",
+  "headline": "AI can do part of your job. *Own the rest.*",
+  "oneLiner": "A practical book for everyday employees. Find out which of your tasks AI can take, then follow a 90-day plan to build up the work that needs a person.",
+  "seoTitle": "The Irreplaceable Staff: A Book About AI and Your Job",
+  "seoDescription": "The Irreplaceable Staff is a practical book by Joseph Digba for everyday employees. 12 chapters, an exercise in each and a 90-day plan. Coming soon.",
+  "when": "AI can do part of my job. Where does that leave me?",
+  "price": 69,
+  "currency": "GHS",
+  "priceUsd": 9,
+  "checkoutUrl": null,
+  "launch": {
+    "title": "Get an email when the book is out",
+    "line": "The button opens an email to Joseph that is already written. Send it, and he will write to you when the book goes on sale.",
+    "cta": "Join the launch list",
+    "subject": "Launch list: The Irreplaceable Staff",
+    "body": "Hi Joseph,\n\nPlease add me to the launch list for The Irreplaceable Staff and email me when it goes on sale.\n\nMy job (optional):\nThe part of my work I worry about most (optional):\n"
+  },
+  "facts": {
+    "Author": "Joseph Digba",
+    "Format": "Digital book",
+    "Length": "188 pages, 12 chapters",
+    "Exercises": "13"
+  },
+  "problem": {
+    "title": "*Another Monday,* another AI tool in the group chat.",
+    "body": [
+      "This one drafts the client email that used to take you an hour. You read the message and wonder ==where that leaves you.==",
+      "If most of your week goes on copying numbers and formatting reports, that is ==the work software learns first.== Handing AI all your thinking has a cost too: one day your boss asks what you think, and you have *no answer of your own.*"
+    ]
+  },
+  "rungs": {
+    "title": "Which *rung* are you on today?",
+    "line": "This is the Outcome Ladder from Chapter 4. The labels are the book's own, and the top one is a goal to work towards.",
+    "items": [
+      {
+        "name": "Task Ownership",
+        "tag": "Most Vulnerable",
+        "text": "You write the reports and build the slides. Software is already coming for this rung."
+      },
+      {
+        "name": "Process Ownership",
+        "tag": "Better, Still Exposed",
+        "text": "You track deadlines and chase updates. It is worth more than typing, but software is absorbing routine tracking too."
+      },
+      {
+        "name": "Decision Ownership",
+        "tag": "High Value",
+        "text": "You weigh the options and flag the risks so leaders can choose. This rung needs far more human judgment."
+      },
+      {
+        "name": "Outcome Ownership",
+        "tag": "Irreplaceable",
+        "text": "You take responsibility for the result, such as keeping more customers or cutting waste."
+      }
+    ]
+  },
+  "stack": {
+    "title": "What *you get* in the book",
+    "items": [
+      {
+        "name": "The full book",
+        "text": "188 pages in plain English: an introduction, 12 chapters and a conclusion. Each chapter ends with a one-page summary.",
+        "tag": "The book",
+        "art": "book"
+      },
+      {
+        "name": "The Pattern Test",
+        "text": "You can't tell which tasks are exposed. Score five of them in about ten minutes.",
+        "tag": "Inside the book",
+        "art": "score",
+        "labels": [
+          "Task 1",
+          "Task 2",
+          "Task 3",
+          "Task 4",
+          "Task 5"
+        ]
+      },
+      {
+        "name": "The Outcome Ladder",
+        "text": "You work hard but struggle to explain your value. Find your rung and the next one up.",
+        "tag": "Inside the book",
+        "art": "preview-2"
+      },
+      {
+        "name": "The AUDIT checklist",
+        "text": "AI gives you a faster mess. Follow five steps to fix the workflow before you automate it.",
+        "tag": "Inside the book",
+        "art": "letters",
+        "labels": [
+          "A",
+          "U",
+          "D",
+          "I",
+          "T"
+        ]
+      },
+      {
+        "name": "The PREP framework",
+        "text": "You ramble when someone puts you on the spot. Use four steps to make your point.",
+        "tag": "Inside the book",
+        "art": "letters",
+        "labels": [
+          "P",
+          "R",
+          "E",
+          "P"
+        ]
+      },
+      {
+        "name": "13 \"Your Move\" exercises",
+        "text": "You read advice and nothing changes. The introduction and all 12 chapters give you an exercise for your own job.",
+        "tag": "Inside the book",
+        "art": "preview-3"
+      },
+      {
+        "name": "The 90-day plan",
+        "text": "You don't know what to do first. Follow one step a week for twelve weeks, with a 30/60/90-day checklist.",
+        "tag": "Inside the book",
+        "art": "preview-4"
+      }
+    ]
+  },
+  "inside": {
+    "title": "What *you do* in each chapter",
+    "parts": [
+      {
+        "name": "The Problem",
+        "line": "What AI is doing to work, and which roles are exposed.",
+        "items": [
+          {
+            "name": "The Pattern-Recognition Wave",
+            "hook": "Which of my tasks can AI already do?",
+            "text": "Score your five most common weekly tasks and see which ones AI tools are learning to do."
+          },
+          {
+            "name": "Not Just Tech: How Everyday and White-Collar Work Is Shifting",
+            "hook": "I'm not in tech. Does this touch me?",
+            "text": "Split your job into shallow and deep work, then pick one deep task to do more of."
+          },
+          {
+            "name": "History's Pattern: Tasks Disappear, New Work Emerges",
+            "hook": "What happens when my routine work goes?",
+            "text": "Cross out two routine tasks and fill the space with two problems that need a person."
+          }
+        ]
+      },
+      {
+        "name": "The Mindset",
+        "line": "What makes a person hard to replace.",
+        "items": [
+          {
+            "name": "From Task Doer to Outcome Owner",
+            "hook": "I'm busy all day. What do I have to show for it?",
+            "text": "Explain your job in two sentences, using the result you deliver."
+          },
+          {
+            "name": "Staying Human: Avoiding \"AI Obesity\" and Skill Atrophy",
+            "hook": "I ask AI before I even think.",
+            "text": "Choose one weekly task where you think first and open AI after."
+          },
+          {
+            "name": "Adaptability and Emotional Intelligence: Your Deepest Moat",
+            "hook": "People come to me with problems. Do I really listen?",
+            "text": "Have three conversations where you listen before you offer a fix."
+          }
+        ]
+      },
+      {
+        "name": "The Solution",
+        "line": "Practical skills and step-by-step action plans.",
+        "items": [
+          {
+            "name": "Practical AI Literacy: Working With the Machine",
+            "hook": "AI gives me an answer. Can I trust it?",
+            "text": "Write a clear request, push back on the draft and check the facts before anyone sees it."
+          },
+          {
+            "name": "Auditing Your Workflow Before You Automate",
+            "hook": "I added AI, and the work is still a mess.",
+            "text": "Find what slows a task down, fix the messy inputs, then test AI on one small job."
+          },
+          {
+            "name": "The Human Edge: Taste, Synthesis, and Judgment Under Ambiguity",
+            "hook": "AI gave me two good answers. Which one is right?",
+            "text": "Compare two AI answers with a colleague's view, then write your own recommendation."
+          },
+          {
+            "name": "Communicating So People Listen, Trust, and Act",
+            "hook": "They put me on the spot, and I ramble.",
+            "text": "Give your update in under sixty seconds, and calm a tense talk before you fix the problem."
+          },
+          {
+            "name": "Standing Out: Building Proof of Humanity and a Distinct Reputation",
+            "hook": "I do good work. Nobody sees it.",
+            "text": "Keep a weekly log of real work moments and share one every two weeks."
+          },
+          {
+            "name": "Your 90-Day Plan to Upskill, Pivot, or Build",
+            "hook": "I know I should do something. What do I do first?",
+            "text": "Choose one path: grow where you are, move to a related field, or start a side service."
+          }
+        ]
+      }
+    ]
+  },
+  "change": {
+    "before": [
+      "You explain your job as a list of tasks",
+      "You paste in the first AI answer and hope it is right",
+      "You fix problems at work and tell no one"
+    ],
+    "after": [
+      "You explain it by ==the result you deliver==",
+      "You ==check the numbers,== names and dates before you send it",
+      "You ==keep a record== of what you fixed and show your manager"
+    ]
+  },
+  "forYou": [
+    "Office administrators and customer support staff whose week is full of repeat tasks",
+    "Managers, creatives and service professionals working out where AI fits",
+    "People who already use AI at work and want to keep their own thinking sharp",
+    "Readers who want workplace examples from cities like Accra, Nairobi and Lagos"
+  ],
+  "notForYou": [
+    "Programmers who want to learn how to build AI systems",
+    "Anyone looking for a pack of prompts to copy and paste",
+    "Anyone who wants a promise that their job is safe"
+  ],
+  "maker": null,
+  "reviews": [],
+  "includes": [],
+  "guarantee": null,
+  "faq": [
+    {
+      "q": "Do I need a technical background?",
+      "a": "No. The book is written for everyday employees and explains AI in plain English. You don't need a technical degree or any coding experience."
+    },
+    {
+      "q": "Will this book protect my job?",
+      "a": "No book can promise that. This one helps you see which of your tasks are exposed, build up the work that needs a person, and plan your next 90 days."
+    },
+    {
+      "q": "Do I have to pay for AI tools?",
+      "a": "You can start with free ones. The book is written around free or low-cost AI tools, including on a smartphone, and says you don't need to buy expensive prompt packs."
+    },
+    {
+      "q": "Is it only for people working in Africa?",
+      "a": "No. The chapters open with scenes set in African cities, from Accra to Johannesburg. The exercises use your own tasks, so you can do them wherever you work."
+    },
+    {
+      "q": "How much time does the 90-day plan take?",
+      "a": "The plan asks for thirty to forty-five minutes a day over twelve weeks. Several chapter exercises take ten to fifteen minutes."
+    },
+    {
+      "q": "When can I buy it?",
+      "a": "It is coming soon. It will cost GHS 69, or $9 outside Ghana. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+    }
+  ],
+  "theme": "royal",
+  "colors": {
+    "accent": "#D92B2B",
+    "accent2": "#B81F22",
+    "onAccent": "#FFFFFF",
+    "dark": "#0B0B0B",
+    "paper": "#FFFFFF",
+    "mute": "#F0EEEB"
+  },
+  "nudge": {
+    "title": "Find out *which of your tasks* are exposed.",
+    "line": "Join the list and get one email when the book goes on sale."
+  },
+  "close": {
+    "title": "Start with *five of your tasks*.",
+    "line": "The book is coming soon. Joseph will email you when it goes on sale."
+  },
+  "thanks": {
+    "start": "Take the Pattern Test. You score five of your tasks, and it takes about ten minutes.",
+    "next": "sell-without-selling",
+    "nextLine": "You know which work needs you. This one helps you explain its value without feeling pushy."
+  },
+  "updated": "2026-12-27"
+}
