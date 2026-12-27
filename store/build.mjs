@@ -11,6 +11,8 @@ import { esc, star, shape, starPath, defs, drawnCover, drawnSheet } from './lib/
 const drafts = process.argv.includes('--drafts');
 const out = path.join(here, drafts ? 'dist-preview' : 'dist');
 const products = loadProducts({ drafts });
+// The privacy page stays in the preview until "hold" comes out of store.config.json.
+const privacy = config.privacy && (drafts || !config.privacy.hold) ? config.privacy : null;
 const { founder } = config;
 const today = new Date().toISOString().slice(0, 10);
 const abs = u => new URL(u, config.siteUrl).href;
@@ -192,7 +194,7 @@ ${bare ? `<footer class="co-foot wrap"><p>${esc(config.name)}, ${esc(founder.cit
   ${row}
   <div class="foot-in">
     <p class="foot-line">Books and design templates by ${esc(founder.name)}, made in ${esc(founder.city)}.</p>
-    <nav aria-label="Footer">${openCats.map(c => `<a href="${c.url}">${esc(c.label)}</a>`).join('')}<a href="/about/">About</a><a href="/facts/">Store facts</a><a href="/help/">Help</a><a href="mailto:${config.contactEmail}">Email us</a>${config.whatsapp ? `<a href="${esc(wa('Hi Joseph, I have a question about the Son Studeos Store.'))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</nav>
+    <nav aria-label="Footer">${openCats.map(c => `<a href="${c.url}">${esc(c.label)}</a>`).join('')}<a href="/about/">About</a><a href="/facts/">Store facts</a><a href="/help/">Help</a>${privacy ? '<a href="/privacy/">Privacy</a>' : ''}<a href="mailto:${config.contactEmail}">Email us</a>${config.whatsapp ? `<a href="${esc(wa('Hi Joseph, I have a question about the Son Studeos Store.'))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</nav>
   </div>
   <p class="foot-mark" aria-hidden="true">${[...'Son Studeos'].map((c, i) => c === ' ' ? ' ' : `<span class="w" style="--i:${i}">${c}</span>`).join('')}</p>
 </footer>`}
@@ -257,7 +259,7 @@ const claim = p => p.status !== 'free' || !p.gift || p.checkoutUrl ? '' : `<sect
     <label class="claim-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="claim-tick"><input type="checkbox" name="tips" value="1"><span>Send me tips and news about new books. I can stop at any time.</span></label>
     <button class="btn" type="submit"><span>Download the book</span>${arrow}</button>
-    <p class="claim-note">Joseph keeps your details to know who has the book. He doesn't sell them. To have them deleted, write to <a href="mailto:${config.contactEmail}">${config.contactEmail}</a>.</p>
+    <p class="claim-note">Joseph keeps your details to know who has the book. He doesn't sell them. To have them deleted, write to <a href="mailto:${config.contactEmail}">${config.contactEmail}</a>.${privacy ? ' <a href="/privacy/">Read the privacy page</a>.' : ''}</p>
   </form>
 </div></section>`;
 const push = (p, x, cls) => x?.title ? `<section class="${cls} panel"><div><h2>${words(x.title)}</h2><p class="lede">${esc(x.line)}</p>${buy(p)}</div>${cls.includes('close') ? `<div class="close-art">${art(p)}</div>` : ''}</section>` : '';
@@ -458,6 +460,13 @@ page('/help/', {
   graph: [crumbs([['Store', '/'], ['Help', '/help/']])],
   body: `<article class="prose wrap"><h1>Help</h1><p class="lede">Something not working, or not sure what to buy? Email <a href="mailto:${config.contactEmail}">${config.contactEmail}</a> with the product name.${config.whatsapp ? ` You can also write to ${waShown} on WhatsApp.` : ''}</p>${config.whatsapp ? `<p>${waLink('Hi Joseph, I need help with an order from the Son Studeos Store. The product is: ', 'Get help on WhatsApp')}</p>` : ''}
 ${policyRows.map(([l, k]) => `<h2 id="${k}">${esc(l)}</h2>${policies[k].full.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}</article>${faqBlock(config.faq, 'Common questions')}`
+});
+if (privacy) page('/privacy/', {
+  title: 'Privacy | Son Studeos Store',
+  desc: 'What Son Studeos Store keeps about you, why we keep it, who else sees it, and how to have your details corrected or deleted.',
+  graph: [crumbs([['Store', '/'], ['Privacy', '/privacy/']])],
+  body: `<article class="prose wrap"><h1>${words('Your *privacy*')}</h1><p class="lede">${esc(privacy.lede)}</p><p>Updated <time datetime="${privacy.updated}">${new Date(privacy.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>.</p>
+${privacy.sections.map(s => `<h2>${words(s.title)}</h2>${s.body.map(x => `<p>${esc(x).replaceAll(config.contactEmail, `<a href="mailto:${config.contactEmail}">${config.contactEmail}</a>`)}</p>`).join('')}`).join('')}</article>`
 });
 page('/404.html', {
   title: 'Page not found | Son Studeos Store', desc: 'This page does not exist. Go back to the store to see the books and templates.', noindex: true, head: 'midnight',

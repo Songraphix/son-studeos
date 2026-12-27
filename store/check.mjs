@@ -60,6 +60,7 @@ for (const p of loadProducts({ drafts: true })) {
   if (p.colors && contrast(p.colors.accent, p.colors.onAccent) < 4.5) errors.push(`${p.slug}: onAccent text is hard to read on accent, aim for 4.5:1`);
   if (!p.inside) todo.push(`${p.slug}: page has no "inside" section yet`);
 }
+if (config.privacy?.hold) todo.push('store.config.json: the privacy page is written but on hold. Take "hold" out to put it online');
 for (const k of Object.keys(config.policies)) if (!config.policies[k]) todo.push(`store.config.json: decide the ${k} policy`);
 for (const [k, v] of Object.entries(config.policies)) if (v && !(v.short && v.full?.length)) errors.push(`store.config.json: the ${k} policy needs a "short" line and a "full" list`);
 for (const [k, l] of [['phone', 'a phone number'], ['address', 'a physical address'], ['status', 'your legal status, such as sole trader or registered company']]) if (!config.legal?.[k] && !(k === 'phone' && config.whatsapp)) todo.push(`store.config.json: add ${l} (Act 772, section 47)`);

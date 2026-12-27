@@ -133,5 +133,70 @@
     "status": null,
     "phone": null,
     "address": null
+  },
+  "privacy": {
+    "updated": "2026-12-27",
+    "lede": "This page says what we keep about you, why we keep it, and how to have it deleted. Joseph Digba runs the store in Accra and looks after your details.",
+    "sections": [
+      {
+        "title": "When you just *look around*",
+        "body": [
+          "You don't need an account. We don't use cookies, ads or tracking tools on this site.",
+          "Cloudflare runs the website for us. Like any web host, it can see your internet address and the kind of browser you use. It needs that to show you the page and keep the site safe."
+        ]
+      },
+      {
+        "title": "When you get *a free book*",
+        "body": [
+          "We keep your name, your email, the book you asked for and the date. We also count how many times you download it. If you type your WhatsApp number or tick the box for tips, we keep that too.",
+          "We use this to give you the book, to know who has it, and to help if it doesn't work."
+        ]
+      },
+      {
+        "title": "When you *buy something*",
+        "body": [
+          "You pay on Selar, not here. We never see your PIN or card number. Selar gives us your name, email, phone number and order, so we can send what you bought and help you. Selar has its own privacy policy."
+        ]
+      },
+      {
+        "title": "When you *write to us*",
+        "body": [
+          "If you email or message us on WhatsApp, we see what you send and your contact details. We may keep a short note, so we remember what you asked."
+        ]
+      },
+      {
+        "title": "Tips *and news*",
+        "body": [
+          "If you got a free book, we send you tips and news only if you ticked that box. Changed your mind? Write to support@sonstudeos.com and we'll stop."
+        ]
+      },
+      {
+        "title": "Who else *sees your details*",
+        "body": [
+          "We don't sell your details. The companies that help us run the store hold some of them: Cloudflare for the website and sign-ups, and Selar for payments. Their computers may be outside Ghana. Joseph also keeps a private customer list on his own computer.",
+          "We share your details with anyone else only if the law says we must."
+        ]
+      },
+      {
+        "title": "How long *we keep them*",
+        "body": [
+          "We keep your details until you ask us to delete them. Once a year we go through the list and remove what we no longer need."
+        ]
+      },
+      {
+        "title": "See, fix or *delete your details*",
+        "body": [
+          "Write to support@sonstudeos.com from the email you signed up with. You can ask to see what we have, correct it or have it deleted. We'll answer within 14 days.",
+          "Backup copies can stay a little longer before they are cleared. If the law makes us keep a record, such as proof of a sale, we'll tell you.",
+          "Not happy with our answer? You can complain to Ghana's Data Protection Commission."
+        ]
+      },
+      {
+        "title": "If *this page changes*",
+        "body": [
+          "We'll put the new date at the top. If we want to use your details in a new way, we'll ask you first."
+        ]
+      }
+    ]
   }
 }
