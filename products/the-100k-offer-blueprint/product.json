@@ -1,0 +1,296 @@
+{
+  "status": "coming-soon",
+  "type": "book",
+  "title": "The $100K Offer Blueprint",
+  "subtitle": "How to create, price and sell digital products that people can't refuse",
+  "headline": "Turn what you know into ==an offer people want to buy==.",
+  "oneLiner": "Build, price and launch a digital product, from picking the buyer to making the second sale.",
+  "price": null,
+  "currency": "GHS",
+  "checkoutUrl": null,
+  "theme": "royal",
+  "art": {
+    "bg": "sky",
+    "ink": "royal",
+    "hot": "midnight",
+    "text": "midnight",
+    "pattern": "stack"
+  },
+  "facts": {
+    "Author": "Joseph Digba",
+    "Format": "Digital book",
+    "Length": "9 chapters"
+  },
+  "inside": {
+    "title": "Nine chapters, in *the order* you need them",
+    "items": [
+      {
+        "name": "Why most digital products fail",
+        "hook": "I made it. Nobody bought it.",
+        "text": "The offer and the message break before the product does.",
+        "credit": {
+          "who": "Alex Hormozi",
+          "idea": "The Value Equation, from $100M Offers"
+        }
+      },
+      {
+        "name": "The offer architecture",
+        "hook": "I don't know who would pay for this.",
+        "text": "Find buyers who already need it, then build around their problems.",
+        "credit": {
+          "who": "Alex Hormozi",
+          "idea": "The Grand Slam Offer, from $100M Offers"
+        }
+      },
+      {
+        "name": "The message engine",
+        "hook": "People ask what I do, and I ramble.",
+        "text": "Say it so clearly that people get it in five seconds.",
+        "credit": {
+          "who": "Donald Miller",
+          "idea": "The clear message, from Building a StoryBrand"
+        }
+      },
+      {
+        "name": "The pricing psychology",
+        "hook": "Is this too much? Is it too little?",
+        "text": "Set a price without copying your competitor.",
+        "credit": {
+          "who": "Dan Kennedy",
+          "idea": "Premium pricing, from No B.S. Price Strategy"
+        }
+      },
+      {
+        "name": "Risk reversal",
+        "hook": "They want it, then they stop at the button.",
+        "text": "Remove the fear that stops people at the button.",
+        "credit": {
+          "who": "Alex Hormozi",
+          "idea": "Guarantees, from $100M Offers"
+        }
+      },
+      {
+        "name": "The launch funnel",
+        "hook": "I have the product. Where do I send people?",
+        "text": "Hook, story and offer on one page.",
+        "credit": {
+          "who": "Russell Brunson",
+          "idea": "Hook, story, offer, from DotCom Secrets"
+        }
+      },
+      {
+        "name": "The content flywheel",
+        "hook": "I can't afford ads.",
+        "text": "Bring people in without paying for ads.",
+        "credit": {
+          "who": "Russell Brunson",
+          "idea": "Traffic you own, from Traffic Secrets"
+        }
+      },
+      {
+        "name": "The ascension path",
+        "hook": "They bought once. Then nothing.",
+        "text": "Decide what your buyer needs next.",
+        "credit": {
+          "who": "Russell Brunson",
+          "idea": "The Value Ladder, from DotCom Secrets"
+        }
+      },
+      {
+        "name": "Your first $100K",
+        "hook": "Where do I even start?",
+        "text": "A 12-month plan to work from. It is a plan and does not promise income.",
+        "credit": {
+          "who": "Alex Hormozi",
+          "idea": "Warm outreach, from $100M Leads"
+        }
+      }
+    ]
+  },
+  "when": "I know a lot, but I have nothing to sell yet.",
+  "colors": {
+    "accent": "#004996",
+    "accent2": "#0B3F80",
+    "onAccent": "#FFFFFF",
+    "dark": "#192124",
+    "paper": "#FFFFFF",
+    "mute": "#FFF0A3",
+    "pop": "#FFD900"
+  },
+  "thinkers": [
+    "Alex Hormozi",
+    "Russell Brunson",
+    "Donald Miller",
+    "Dan Kennedy",
+    "Seth Godin"
+  ],
+  "cta": "Get the book",
+  "problem": {
+    "title": "You made it. You posted it. Then *nothing*.",
+    "body": [
+      "So you blame the algorithm, or ==you cut the price==.",
+      "Look at ==the offer first==: what you promise, who it is for, and what makes it safe to say yes. That is where this book starts."
+    ]
+  },
+  "nudge": {
+    "title": "Fix the offer *before* you make another product.",
+    "line": "Nine chapters, in the order you need them."
+  },
+  "change": {
+    "before": [
+      "You copy your price from someone else",
+      "You explain your product and people look lost",
+      "You post the link and wait"
+    ],
+    "after": [
+      "You price it by ==the result it gives==",
+      "Your page is clear ==in five seconds==",
+      "You ==start the conversations== yourself"
+    ]
+  },
+  "forYou": [
+    "Coaches, consultants and creatives with knowledge to package",
+    "People who launched something and heard nothing back",
+    "Freelancers who want a product beside their client work"
+  ],
+  "notForYou": [
+    "Anyone who wants a promise of $100K. It is a target to plan around",
+    "Anyone who won't talk to buyers. The plan starts with ten conversations"
+  ],
+  "stack": {
+    "title": "What *you get* in the book",
+    "items": [
+      {
+        "name": "The $100K Offer Blueprint",
+        "tag": "The book",
+        "text": "Nine chapters, from choosing your buyer to making the second sale.",
+        "art": "book"
+      },
+      {
+        "name": "The Value Equation",
+        "tag": "Inside the book, chapter 1",
+        "text": "Four things decide what your offer is worth to a buyer. Check yours and find the weak one.",
+        "art": "equation",
+        "labels": [
+          "Dream outcome",
+          "Likelihood",
+          "Time delay",
+          "Effort"
+        ]
+      },
+      {
+        "name": "The MAGIC naming formula",
+        "tag": "Inside the book, chapter 2",
+        "text": "Five parts that turn a vague product name into one your buyer recognises.",
+        "art": "letters",
+        "labels": [
+          "Magnetic reason",
+          "Avatar",
+          "Goal",
+          "Interval",
+          "Container"
+        ]
+      },
+      {
+        "name": "The Grunt Test",
+        "tag": "Inside the book, chapter 3",
+        "text": "Three questions your page must answer in five seconds. If it can't, you know what to rewrite.",
+        "art": "score",
+        "labels": [
+          "What do you offer?",
+          "How does it help me?",
+          "How do I get it?"
+        ]
+      },
+      {
+        "name": "The four guarantees",
+        "tag": "Inside the book, chapter 5",
+        "text": "Compare four ways to take the fear out of buying, then pick the one that fits your price.",
+        "art": "tiles",
+        "labels": [
+          "Unconditional",
+          "Conditional",
+          "Performance",
+          "Anti-guarantee"
+        ]
+      },
+      {
+        "name": "The sales page order",
+        "tag": "Inside the book, chapter 6",
+        "text": "What goes at the top, middle and bottom of your page, and why that order works.",
+        "art": "wire",
+        "labels": [
+          "Emotion",
+          "Logic",
+          "Urgency"
+        ]
+      },
+      {
+        "name": "The 12-month roadmap",
+        "tag": "Inside the book, chapter 9",
+        "text": "Four stages, from your first ten conversations to charging full price.",
+        "art": "road",
+        "labels": [
+          "Find buyers",
+          "Build the offer",
+          "Message and funnel",
+          "Outreach"
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "When can I buy it?",
+      "a": "It is coming soon. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+    },
+    {
+      "q": "Do I need a product already?",
+      "a": "No. The plan starts with choosing a buyer and talking to ten people before you build anything."
+    },
+    {
+      "q": "Will I make $100K?",
+      "a": "No book can promise that. The number is a target. The book shows the sums behind it, such as 100 clients at $1,000, and gives you a 12-month plan to work from."
+    },
+    {
+      "q": "Do I need money for ads?",
+      "a": "No. Chapter 7 is about content and your own email list, and the plan finds its first clients among people you already know."
+    },
+    {
+      "q": "Is this a physical book?",
+      "a": "No. It is a digital book that you download."
+    },
+    {
+      "q": "Whose ideas is it built on?",
+      "a": "It brings together ideas from well-known teachers of offers and marketing, and credits them inside. They have not endorsed it."
+    }
+  ],
+  "close": {
+    "title": "Your next launch needs *a better offer*.",
+    "line": "Start with chapter 1 and check the one you have now."
+  },
+  "thanks": {
+    "start": "Go to the Value Equation in chapter 1. Check the offer you have now and find its weak part.",
+    "next": "sell-without-selling",
+    "nextLine": "You have the offer. This one gives you the words for the conversation, with five files to use."
+  },
+  "launch": {
+    "title": "Get an email when the book is out",
+    "line": "The button opens an email to Joseph that is already written. Send it, and he will write to you when the book goes on sale.",
+    "cta": "Join the launch list",
+    "subject": "Launch list: The $100K Offer Blueprint",
+    "body": "Hi Joseph,\n\nPlease add me to the launch list for The $100K Offer Blueprint and email me when it goes on sale.\n\nMy work (optional):\nWhat I want to sell (optional):\n"
+  },
+  "soon": {
+    "nudge": {
+      "title": "Fix the offer *before* you make another product.",
+      "line": "Join the list and get one email when the book goes on sale."
+    },
+    "close": {
+      "title": "Your next launch needs *a better offer*.",
+      "line": "The book is coming soon. Joseph will email you when the book goes on sale."
+    }
+  },
+  "priceUsd": null,
+  "updated": "2026-12-27"
+}

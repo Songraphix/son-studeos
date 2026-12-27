@@ -1,0 +1,254 @@
+{
+  "status": "coming-soon",
+  "type": "book",
+  "title": "Sell Without Selling",
+  "subtitle": "The 7-step system to turn strangers into buyers using story, value and trust",
+  "headline": "Win clients without ==pitching, begging or feeling fake==.",
+  "oneLiner": "For freelancers and service providers who hate selling. Seven steps that use story and value in place of pressure.",
+  "seoDescription": "Sell Without Selling is a book by Joseph Digba for freelancers and service providers who hate pitching. 8 chapters, a workbook and email templates.",
+  "price": null,
+  "currency": "GHS",
+  "checkoutUrl": null,
+  "theme": "royal",
+  "art": {
+    "bg": "royal",
+    "ink": "electric",
+    "hot": "sky",
+    "text": "ivory",
+    "pattern": "arcs"
+  },
+  "facts": {
+    "Author": "Joseph Digba",
+    "Format": "Digital book",
+    "Length": "8 chapters",
+    "Extras": "5 working files"
+  },
+  "problem": {
+    "title": "You are good at the work. Then someone *asks the price*.",
+    "body": [
+      "Your voice changes. You explain too much, or ==you drop the fee before they even say no==.",
+      "You were taught that selling means pressure, so you avoid it. The follow-up message stays in your drafts and ==the client goes to someone who asked==."
+    ]
+  },
+  "inside": {
+    "title": "What each chapter *fixes*",
+    "items": [
+      {
+        "name": "Why you hate selling",
+        "hook": "I hate feeling pushy.",
+        "text": "Where the discomfort comes from, and why it can work in your favour.",
+        "credit": {
+          "who": "Seth Godin",
+          "idea": "Interruption and permission, from Permission Marketing"
+        }
+      },
+      {
+        "name": "The customer is the hero",
+        "hook": "I explain everything, and they still don't buy.",
+        "text": "Stop talking about yourself and start with what they want.",
+        "credit": {
+          "who": "Donald Miller",
+          "idea": "The customer as hero, from Building a StoryBrand"
+        }
+      },
+      {
+        "name": "Permission first",
+        "hook": "I don't want to be the one who keeps texting.",
+        "text": "Earn the right to follow up, so your messages are welcome.",
+        "credit": {
+          "who": "Seth Godin",
+          "idea": "Earned permission, from Permission Marketing"
+        }
+      },
+      {
+        "name": "The epiphany bridge",
+        "hook": "They don't see what I see.",
+        "text": "Tell the story that helped you see it, so they can see it too.",
+        "credit": {
+          "who": "Russell Brunson",
+          "idea": "The Epiphany Bridge, from Expert Secrets"
+        }
+      },
+      {
+        "name": "Jab, jab, jab",
+        "hook": "I only post when I need money.",
+        "text": "Give useful things before you ask for anything.",
+        "credit": {
+          "who": "Gary Vaynerchuk",
+          "idea": "Give before you ask, from Jab, Jab, Jab, Right Hook"
+        }
+      },
+      {
+        "name": "The irresistible ask",
+        "hook": "I say the price, then I start apologising.",
+        "text": "Put the offer together so the price makes sense.",
+        "credit": {
+          "who": "Russell Brunson",
+          "idea": "The Stack, from Expert Secrets"
+        }
+      },
+      {
+        "name": "The follow-up system",
+        "hook": "They said they'd think about it. Now what?",
+        "text": "What to send after the first no, and when.",
+        "credit": {
+          "who": "Justin Welsh",
+          "idea": "The five-day email sequence"
+        }
+      },
+      {
+        "name": "The 7-step ethical selling system",
+        "hook": "I never know what to say next.",
+        "text": "All of it in one order you can repeat."
+      }
+    ]
+  },
+  "change": {
+    "before": [
+      "You wait for referrals",
+      "You explain your service for ten minutes",
+      "You send one message and stop"
+    ],
+    "after": [
+      "You ==start== the conversation",
+      "You explain it in ==one sentence==",
+      "You have ==eight follow-ups== ready to send"
+    ]
+  },
+  "forYou": [
+    "Freelancers and consultants who sell their own service",
+    "Designers, coaches and small agencies",
+    "Anyone who drops the price to end an awkward talk"
+  ],
+  "notForYou": [
+    "Sales teams looking for hard-closing scripts",
+    "Anyone who wants a promise of quick money"
+  ],
+  "maker": null,
+  "reviews": [],
+  "guarantee": null,
+  "faq": [
+    {
+      "q": "When can I buy it?",
+      "a": "It is coming soon. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+    },
+    {
+      "q": "I'm shy. Will this work for me?",
+      "a": "It was written for people who dislike pitching. The steps depend on listening, telling a true story and following up, so you don't need to be loud."
+    },
+    {
+      "q": "Is this a physical book?",
+      "a": "No. It is a digital book with working files you can fill in."
+    },
+    {
+      "q": "Whose ideas is it built on?",
+      "a": "The book brings together ideas from well-known teachers of marketing and sales, and credits them inside. They have not endorsed it."
+    }
+  ],
+  "when": "I'm good at the work, but I hate selling it.",
+  "colors": {
+    "accent": "#07475D",
+    "accent2": "#0C5F7B",
+    "onAccent": "#FFFFFF",
+    "dark": "#10242C",
+    "paper": "#FFFFFF",
+    "mute": "#FBE8C8",
+    "pop": "#E09522"
+  },
+  "thinkers": [
+    "Donald Miller",
+    "Russell Brunson",
+    "Seth Godin",
+    "Dan Kennedy",
+    "Grant Cardone",
+    "Gary Vaynerchuk",
+    "Justin Welsh"
+  ],
+  "cta": "Get the book and 5 files",
+  "nudge": {
+    "title": "Know what to say *before* the next client asks the price.",
+    "line": "The book, plus five files you fill in and use."
+  },
+  "stack": {
+    "title": "Everything you get, *for one price*",
+    "items": [
+      {
+        "name": "Sell Without Selling",
+        "tag": "The book",
+        "text": "Eight chapters, from why selling feels wrong to what you send after the first no.",
+        "art": "book"
+      },
+      {
+        "name": "Epiphany Bridge Workbook",
+        "tag": "Workbook",
+        "text": "Answer the prompts and fill in the script. You finish with the story of why you do this work, ready to tell a client.",
+        "art": "bridge",
+        "file": true
+      },
+      {
+        "name": "Technobabble Eliminator",
+        "tag": "Swipe file",
+        "text": "An API is kinda like a waiter taking your order to the kitchen. You get 51 comparisons like that for work clients find hard to follow.",
+        "art": "swap",
+        "file": true
+      },
+      {
+        "name": "Follow-Up Emails",
+        "tag": "Templates",
+        "text": "Eight emails in order, with the subject lines written. Fill in your details and send.",
+        "art": "mails",
+        "labels": [
+          "8"
+        ],
+        "file": true
+      },
+      {
+        "name": "One-Liner Generator",
+        "tag": "Workbook",
+        "text": "Three fill-in templates for one sentence that says who you help and what changes for them.",
+        "art": "flow",
+        "labels": [
+          "Problem",
+          "Solution",
+          "Result"
+        ],
+        "file": true
+      },
+      {
+        "name": "Why Didn't You Buy?",
+        "tag": "Script",
+        "text": "What to say when a client goes quiet, by phone or email. It covers “too expensive” and “not now”.",
+        "art": "call",
+        "file": true
+      }
+    ]
+  },
+  "close": {
+    "title": "The next client *will ask your price*.",
+    "line": "Have your answer ready. One payment gets you the book and all five files."
+  },
+  "thanks": {
+    "start": "Open the Technobabble Eliminator first. Find one comparison that fits your work and use it this week.",
+    "next": "the-100k-offer-blueprint",
+    "nextLine": "You can explain your work now. This one helps you turn what you know into a product people can buy."
+  },
+  "launch": {
+    "title": "Get an email when the book is out",
+    "line": "The button opens an email to Joseph that is already written. Send it, and he will write to you when the book goes on sale.",
+    "cta": "Join the launch list",
+    "subject": "Launch list: Sell Without Selling",
+    "body": "Hi Joseph,\n\nPlease add me to the launch list for Sell Without Selling and email me when it goes on sale.\n\nMy work (optional):\nThe part of selling I find hardest (optional):\n"
+  },
+  "soon": {
+    "nudge": {
+      "title": "Know what to say *before* the next client asks the price.",
+      "line": "Join the list and get one email when the book goes on sale."
+    },
+    "close": {
+      "title": "The next client *will ask your price*.",
+      "line": "The book is coming soon. Joseph will email you when the book and its five files go on sale."
+    }
+  },
+  "priceUsd": null,
+  "updated": "2026-12-27"
+}

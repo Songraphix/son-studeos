@@ -23,7 +23,8 @@ export function loadProducts({ drafts = false } = {}) {
       const category = config.categories.find(c => c.type === p.type);
       if (!category) throw new Error(`${d.name}: type "${p.type}" is not in store.config.json`);
       return {
-        ...p, slug: d.name, dir, category, url: `/products/${d.name}/`,
+        // "soon" swaps in wording for a book that isn't on sale yet. "priceHidden" keeps its price in the preview only.
+        ...p, ...(p.status === 'coming-soon' ? p.soon : {}), faq: (p.faq || []).filter(f => p.status !== 'live' || !/when can i buy/i.test(f.q)), ...(p.priceHidden && !drafts && p.status !== 'live' ? { price: null, priceUsd: null } : {}), slug: d.name, dir, category, url: `/products/${d.name}/`,
         cover: find(files, 'cover'),
         mockup: find(files, 'mockup'),
         partFiles: files.filter(f => /^part-\d+\./.test(f) && IMG.test(f)).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))),

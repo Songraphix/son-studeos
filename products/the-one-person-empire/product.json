@@ -1,0 +1,283 @@
+{
+  "status": "coming-soon",
+  "type": "book",
+  "title": "The One-Person Empire",
+  "subtitle": null,
+  "headline": "Build a business you can run on your own.",
+  "oneLiner": "How to pick a niche, make content in two hours and sell a small set of products without hiring a team.",
+  "price": null,
+  "currency": "GHS",
+  "checkoutUrl": null,
+  "theme": "sand",
+  "art": {
+    "bg": "ivory",
+    "ink": "royal",
+    "hot": "sky",
+    "text": "midnight",
+    "pattern": "sun"
+  },
+  "facts": {
+    "Author": "Joseph Digba",
+    "Format": "Digital book",
+    "Length": "9 chapters"
+  },
+  "inside": {
+    "title": "What the nine chapters *cover*",
+    "items": [
+      {
+        "name": "Why the solo model",
+        "hook": "Can I really do this alone?",
+        "text": "What one person can run today, and what to leave alone."
+      },
+      {
+        "name": "Niche of one",
+        "hook": "Everyone already sells what I sell.",
+        "text": "Choose the corner where you have no direct match.",
+        "credit": {
+          "who": "Dan Koe",
+          "idea": "You are the niche"
+        }
+      },
+      {
+        "name": "The identity layer",
+        "hook": "People like me. They can't say what I do.",
+        "text": "Decide what you are known for.",
+        "credit": {
+          "who": "Dan Koe",
+          "idea": "The Anti-Vision"
+        }
+      },
+      {
+        "name": "The 2-hour content system",
+        "hook": "Posting eats my whole week.",
+        "text": "Plan and make a week of posts in one sitting.",
+        "credit": {
+          "who": "Justin Welsh",
+          "idea": "The Content Operating System"
+        }
+      },
+      {
+        "name": "The platform playbook",
+        "hook": "I'm on every app and getting nowhere.",
+        "text": "How to use LinkedIn and X without living on them.",
+        "credit": {
+          "who": "Justin Welsh",
+          "idea": "The LinkedIn post formula"
+        }
+      },
+      {
+        "name": "The product stack",
+        "hook": "I have ten product ideas. Which one first?",
+        "text": "Which small product to make first, and what follows it.",
+        "credit": {
+          "who": "Dan Koe",
+          "idea": "The Micro Offer"
+        }
+      },
+      {
+        "name": "The sales page",
+        "hook": "I answer the same questions every day.",
+        "text": "Write a page that answers questions while you are away.",
+        "credit": {
+          "who": "Justin Welsh",
+          "idea": "The landing page the chapter takes apart"
+        }
+      },
+      {
+        "name": "Zero to $100K, then to $1M",
+        "hook": "What comes after the first sale?",
+        "text": "The two last chapters lay out the stages. They do not promise income."
+      }
+    ]
+  },
+  "when": "I want a business I can run without hiring a team.",
+  "colors": {
+    "accent": "#D92B10",
+    "accent2": "#B3220B",
+    "onAccent": "#FFFFFF",
+    "dark": "#1E1E1E",
+    "paper": "#FFF9F5",
+    "mute": "#F6E4D8"
+  },
+  "thinkers": [
+    "Justin Welsh",
+    "Dan Koe",
+    "Chris Do",
+    "Gary Vaynerchuk"
+  ],
+  "cta": "Get the book",
+  "problem": {
+    "title": "You wanted freedom. You got *every job in the company*.",
+    "body": [
+      "You make the work, sell it and answer the messages. ==Posting alone eats the week.==",
+      "This book gives one person a smaller plan: one thing to be known for, ==two hours of content a week==, and a few products in the right order."
+    ]
+  },
+  "nudge": {
+    "title": "Build the *small version* first.",
+    "line": "Nine chapters for one person with a normal week."
+  },
+  "change": {
+    "before": [
+      "You think of a new post every morning",
+      "You sell your hours and run out of them",
+      "You do every task yourself"
+    ],
+    "after": [
+      "You write ==once a week== and cut it into posts",
+      "You sell ==one small offer==, then build a product from it",
+      "You ==drop, automate or hand off== the rest"
+    ]
+  },
+  "forYou": [
+    "Freelancers who are fully booked and still tired",
+    "Creators with an audience and nothing to sell yet",
+    "People with a job who are building something on the side"
+  ],
+  "notForYou": [
+    "Founders who want to raise money and hire a team",
+    "Anyone looking for fast money. The book is honest that the early months are slow"
+  ],
+  "stack": {
+    "title": "What *you get* in the book",
+    "items": [
+      {
+        "name": "The One-Person Empire",
+        "tag": "The book",
+        "text": "Nine chapters in four parts: identity, content, product and scale.",
+        "art": "book"
+      },
+      {
+        "name": "The niche map",
+        "tag": "Inside the book, chapter 2",
+        "text": "Put your skill, your interest and your outlook together, and find the corner that is yours.",
+        "art": "venn",
+        "labels": [
+          "Skill",
+          "Interest",
+          "Outlook"
+        ]
+      },
+      {
+        "name": "The 2-hour content session",
+        "tag": "Inside the book, chapter 4",
+        "text": "Fifteen minutes for ideas, sixty to write, forty-five to cut it into a week of posts.",
+        "art": "clock",
+        "labels": [
+          "15",
+          "60",
+          "45"
+        ]
+      },
+      {
+        "name": "Two post formulas",
+        "tag": "Inside the book, chapter 5",
+        "text": "One layout for LinkedIn and one for X, broken down line by line.",
+        "art": "wire",
+        "labels": [
+          "Pull",
+          "Perspective",
+          "Punchline"
+        ]
+      },
+      {
+        "name": "The product stack",
+        "tag": "Inside the book, chapter 6",
+        "text": "Which offer to make first, and what to build once people buy it.",
+        "art": "ladder",
+        "labels": [
+          "Free content",
+          "Small offer",
+          "Product"
+        ]
+      },
+      {
+        "name": "The Four Ps sales page",
+        "tag": "Inside the book, chapter 7",
+        "text": "A page in four parts, so you know what to write and where it goes.",
+        "art": "wire",
+        "labels": [
+          "Promise",
+          "Picture",
+          "Proof",
+          "Push"
+        ]
+      },
+      {
+        "name": "The 5-day email plan",
+        "tag": "Inside the book, chapter 7",
+        "text": "What each email should do, for people who weren't ready to buy on day one.",
+        "art": "mails",
+        "labels": [
+          "5"
+        ]
+      },
+      {
+        "name": "The task audit",
+        "tag": "Inside the book, chapter 9",
+        "text": "Four choices for every task on your list. Run it once a quarter.",
+        "art": "tiles",
+        "labels": [
+          "Eliminate",
+          "Automate",
+          "Delegate",
+          "Procrastinate"
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "When can I buy it?",
+      "a": "It is coming soon. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+    },
+    {
+      "q": "Do I need a big audience?",
+      "a": "No. The first sales in the plan come from direct conversations. The audience grows beside them."
+    },
+    {
+      "q": "Will it tell me how much I will earn?",
+      "a": "No. The book shows the sums and the stages. What you earn depends on your offer and your work."
+    },
+    {
+      "q": "Do I have to post every day?",
+      "a": "You write once a week, in one two-hour session. Tools can publish the posts for you on the other days."
+    },
+    {
+      "q": "Is this a physical book?",
+      "a": "No. It is a digital book that you download."
+    },
+    {
+      "q": "Whose ideas is it built on?",
+      "a": "It explains ideas from well-known solo business owners and credits them inside. They have not endorsed it."
+    }
+  ],
+  "close": {
+    "title": "One person. *One plan.*",
+    "line": "Start with what you want to be known for. The rest follows from it."
+  },
+  "thanks": {
+    "start": "Go to the niche map in chapter 2. Fill it in before you write another post.",
+    "next": "the-100k-offer-blueprint",
+    "nextLine": "You know what you want to be known for. This one helps you build the first product, set its price and launch it."
+  },
+  "launch": {
+    "title": "Get an email when the book is out",
+    "line": "The button opens an email to Joseph that is already written. Send it, and he will write to you when the book goes on sale.",
+    "cta": "Join the launch list",
+    "subject": "Launch list: The One-Person Empire",
+    "body": "Hi Joseph,\n\nPlease add me to the launch list for The One-Person Empire and email me when it goes on sale.\n\nMy work (optional):\nWhat I want to be known for (optional):\n"
+  },
+  "soon": {
+    "nudge": {
+      "title": "Build the *small version* first.",
+      "line": "Join the list and get one email when the book goes on sale."
+    },
+    "close": {
+      "title": "One person. *One plan.*",
+      "line": "The book is coming soon. Joseph will email you when the book goes on sale."
+    }
+  },
+  "priceUsd": null,
+  "updated": "2026-12-27"
+}
