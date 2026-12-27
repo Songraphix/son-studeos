@@ -754,6 +754,12 @@ tbody th { width: 34%; }
   .nudge > div, .close > div { padding-block: 48px; } .change > div { padding-block: 48px; } .fit { row-gap: 48px; }
   .deck.on li { padding-inline: 26px; } .rungs li { padding: 28px var(--pin); }
   .offer h2 { padding-inline: 14px; } .ticket > div, .offer.pin .ticket > div { padding-inline: 24px; } .kit-text p:not(.kit-tag) { max-width: none; }
+  /* what you get: the photo fills the card, dots show the place, swipe or arrows move on */
+  .offer.on .kit-art { max-width: 340px; } .offer.on .kit-list li { gap: 26px; } .kit-art > .leaf { width: 64%; left: 4.5%; } .kit-art > .book { width: 52%; }
+  .kit-tag { font-size: 15px; margin-bottom: 12px; } .kit-text h3 { font-size: 28px; margin-bottom: 8px; } .kit-text p:not(.kit-tag) { font-size: 17px; line-height: 1.45; }
+  .ticket > div { padding-block: 24px 28px; } .ticket-stub { padding-top: 32px !important; gap: 12px; } .ticket-stub .price { font-size: 42px; }
+  .kit-ctl { margin-top: 24px; } .kit-go { width: 52px; height: 52px; } .kit-dots { gap: 0; } .kit-dots button { flex: 0 1 28px; height: 52px; opacity: 1; translate: none !important; } .kit-dots button > * { display: none; }
+  .kit-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 10px; background: color-mix(in srgb, var(--midnight) 24%, transparent); transition: scale .35s var(--glide), background-color .3s ease; } .kit-dots button[aria-current]::before { scale: 1.5; background: var(--royal); }
   .by-note { font-size: 16px; } .pop .by-note { padding-left: 20px; }
   .related h2 { font-size: 26px; padding-bottom: 20px; } .related { padding-block: 56px 72px; } .mini a { padding: 16px 20px 16px 16px; }
 

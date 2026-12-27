@@ -179,8 +179,8 @@ for (const kit of document.querySelectorAll('[data-kit]')) {
   const stage = kit.querySelector('.kit-stage'), fit = () => {
     kit.classList.remove('pin');
     kit.classList.add('pin');
-    pinned = innerHeight >= 560 && stage.scrollHeight <= stage.clientHeight + 1 && stage.firstElementChild.getBoundingClientRect().top >= stage.getBoundingClientRect().top;
-    kit.classList.toggle('pin', pinned); // too little room: the arrows still work, the page just scrolls past
+    pinned = innerWidth > 760 && innerHeight >= 560 && stage.scrollHeight <= stage.clientHeight + 1 && stage.firstElementChild.getBoundingClientRect().top >= stage.getBoundingClientRect().top;
+    kit.classList.toggle('pin', pinned); // a phone, where the photo needs the height, or too little room: the arrows still work, the page just scrolls past
     look();
   };
   kit.classList.add('on');
