@@ -22,7 +22,22 @@ mkdirSync(path.join(out, 'assets'), { recursive: true });
 cpSync(path.join(here, 'src/fonts'), path.join(out, 'assets/fonts'), { recursive: true });
 // Share images only for products on this build, so a draft's title never reaches the real site.
 if (existsSync(path.join(here, 'src/og'))) cpSync(path.join(here, 'src/og'), path.join(out, 'og'), { recursive: true, filter: f => !f.endsWith('.png') || ['store', ...products.map(p => p.slug)].includes(path.basename(f, '.png')) });
-if (!drafts) { const { trailingSlash, headers } = JSON.parse(readFileSync(path.join(here, 'vercel.json'), 'utf8')); writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({ trailingSlash, headers }, null, 2)); }
+// Rules for the host, Cloudflare Pages: asset names change with their content, so browsers may keep them for a year.
+if (!drafts) writeFileSync(path.join(out, '_headers'), `/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+`);
 const asset = name => {
   const body = readFileSync(path.join(here, 'src', name));
   const file = name.replace('.', `.${createHash('sha256').update(body).digest('hex').slice(0, 8)}.`);

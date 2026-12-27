@@ -1,6 +1,6 @@
 # Son Studeos websites
 
-One repo for everything on sonstudeos.com. Each site has its own folder, and Vercel builds each folder as its own project.
+One repo for everything on sonstudeos.com. Each site has its own folder, and Cloudflare Pages builds each folder as its own project.
 
 | Folder | Address | What it is |
 |---|---|---|
@@ -10,14 +10,14 @@ One repo for everything on sonstudeos.com. Each site has its own folder, and Ver
 ## Add another site
 
 1. Make a folder named after its address, such as `www/` for sonstudeos.com or `blog/` for blog.sonstudeos.com.
-2. In Vercel, add a new project from this repo and set **Root Directory** to that folder.
-3. Add the address under the project's **Domains**.
+2. In Cloudflare, go to Workers & Pages, make a new Pages project from this repo and set **Root directory** to that folder.
+3. Add the address under the project's **Custom domains**, then add the CNAME record it shows you at Spaceship.
 4. Add a row to the table above.
 
 ## Branches
 
 - `main` is what visitors see. A push to `main` goes live.
-- For bigger changes, use a short branch named `site/change`, such as `store/new-hero`. Vercel gives each branch its own preview link. Merge it into `main` when it is ready.
+- For bigger changes, use a short branch named `site/change`, such as `store/new-hero`. Cloudflare gives each branch its own preview link. Merge it into `main` when it is ready.
 
 Sites live in folders, not in branches, so they can share things and never drift apart.
 
@@ -32,6 +32,8 @@ node check.mjs
 ```
 
 It needs Node 22 or newer and nothing else.
+
+Cloudflare Pages settings: root directory `store`, build command `npm run deploy-build`, output folder `dist`.
 
 ## Never put these here
 
