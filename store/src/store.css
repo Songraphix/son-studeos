@@ -44,7 +44,7 @@ p { text-wrap: pretty; }
 /* Emphasis. *words* in the text files keep the same bold letters and change colour: electric blue on dark, royal blue on light, sky on blue, the book's own colour on a book page, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
 :root { --pop: var(--royal); --pen: #F9C7A6; }
 .front, .hero, .t-midnight { --pop: var(--electric); } .t-royal { --pop: var(--sky); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
-.world { --pop: var(--royal); --pen: color-mix(in oklab, var(--royal) 22%, #fff); } .world .t-royal, .world.t-royal { --pop: var(--pop-on, var(--midnight)); --pen: var(--accent-2); } .world .t-midnight { --pop: var(--pop-on, color-mix(in oklab, var(--royal) 82%, #fff)); }
+.world { --pop: var(--royal); --pen: color-mix(in oklab, var(--royal) 22%, #fff); } .world .t-royal, .world.t-royal { --pop: var(--em-on, var(--pop-on, var(--midnight))); --pen: var(--accent-2); } .world .t-midnight { --pop: var(--pop-on, color-mix(in oklab, var(--royal) 82%, #fff)); }
 em { font-style: normal; color: var(--pop); } p em { font-weight: var(--w-title); } .maker em { font-style: italic; }
 .p-head em { color: inherit; }
 mark { color: inherit; padding: .04em .22em .1em; margin-inline: -.1em; border-radius: .3em; background: linear-gradient(var(--pen) 0 0) 0 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -790,3 +790,21 @@ tbody th { width: 34%; }
   .rise { transition: opacity .4s ease, translate .6s var(--glide), scale .6s var(--lift); } .rise.wait { translate: 0 22px; }
   .tile .stand { animation-name: arrive-near; animation-range: entry 0% entry 90%; } @keyframes arrive-near { from { translate: 0 18px; scale: .93; } }
 }
+
+/* ---------- free book sign-up ---------- */
+.claim { background: var(--bg); color: var(--ink); scroll-margin-top: 0; } .claim:focus { outline: none; }
+.claim-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--col); align-items: center; padding: clamp(28px, 4vw, 64px); padding-left: var(--pin); }
+.claim h2 { font-size: clamp(38px, 5.4vw, 84px); line-height: .98; } .claim .lede { margin-top: 22px; max-width: 24em; }
+.claim-form { display: grid; gap: 18px; background: #fff; color: var(--midnight); border-radius: var(--r); padding: clamp(24px, 3vw, 44px); }
+.claim-form label:not(.claim-tick) { display: grid; gap: 8px; font-weight: var(--w-small); font-size: 17px; } .claim-form small { font-size: 16px; font-weight: 400; color: #4A5162; }
+.claim-form input:not([type=checkbox]) { width: 100%; min-height: 58px; padding: 0 22px; border: 2px solid transparent; border-radius: 29px; background: #EEF3FA; color: var(--midnight); font: 450 18px/1.2 "Alan Sans", system-ui, sans-serif; box-shadow: inset 0 0 0 1.5px #7F8DA3; transition: background .2s ease, border-color .2s ease; }
+.claim-form input:not([type=checkbox]):focus { outline: none; background: #fff; border-color: var(--royal); box-shadow: none; }
+.claim-tick { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; font-size: 16px; line-height: 1.4; cursor: pointer; padding: 4px 0; }
+.claim-tick input { appearance: none; width: 28px; height: 28px; margin: 0; border: 2px solid #5C6A80; border-radius: 9px; background: #fff; display: grid; place-items: center; cursor: pointer; }
+.claim-tick input::after { content: ""; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -2px; opacity: 0; } .claim-tick input:checked { background: var(--royal); border-color: var(--royal); } .claim-tick input:checked::after { opacity: 1; }
+.claim-tick input:focus-visible { outline: 3px solid var(--midnight); outline-offset: 3px; }
+.claim-form .btn { justify-content: center; min-height: 60px; width: 100%; border: 0; cursor: pointer; } .claim-form .btn[aria-busy=true] { opacity: .75; }
+.claim-note { font-size: 15px; line-height: 1.45; color: #4A5162; overflow-wrap: anywhere; } .claim-hp { position: absolute !important; left: -9999px; }
+.claim-bad { display: none; background: #FBE6E5; color: #6E1113; border-radius: 20px; padding: 14px 20px; font-size: 16px; line-height: 1.4; scroll-margin-top: 120px; } .claim-bad:target { display: block; }
+@media (max-width: 760px) { .claim-in { grid-template-columns: minmax(0, 1fr); padding: 44px 10px 10px; gap: 28px; } .claim-say { padding-inline: calc(var(--pin) - 10px); } .claim-form { padding: 26px 20px 28px; border-radius: 26px; } .claim .lede { margin-top: 14px; } }
+.claim-form .btn { font-family: inherit; } @media (max-width: 345px) { .claim-form .btn .arrow { display: none; } }

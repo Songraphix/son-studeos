@@ -63,6 +63,7 @@ for (const p of products) {
   p.shots = p.previews.map((f, i) => place(f, 1200, `${p.title}, preview ${i + 1}`));
   p.mock = p.mockup && place(p.mockup, 1400, `${p.title}, the book by ${founder.name}`);
   p.partShots = p.partFiles.map((f, i) => place(f, 800, `Opening page of part ${i + 1}, ${p.inside?.parts?.[i]?.name || p.title}`));
+  if (p.gift && p.status === 'free') { mkdirSync(path.join(out, 'gifts'), { recursive: true }); copyFileSync(path.join(p.dir, p.gift), path.join(out, 'gifts', `${p.slug}.pdf`)); }
   if (p.sample) copyFileSync(path.join(p.dir, p.sample), path.join(dir, 'sample.pdf'));
 }
 
@@ -75,7 +76,7 @@ const abroad = p => p.priceUsd ? `Outside Ghana, it costs $${p.priceUsd}` : null
 const both = p => p.price == null ? '' : `${money(p)}${p.priceUsd ? ` <small class="usd"><span class="sr">or </span>$${p.priceUsd}</small>` : ''}`;
 const priceBlock = p => `<p class="price">${both(p)}</p>${p.priceUsd ? '<p class="price-usd">The dollar price is for buyers outside Ghana.</p>' : ''}`;
 const payLine = p => p.status !== 'live' ? '' : [abroad(p), "Pay with mobile money or card on Selar's secure page"].filter(Boolean).map(x => `${x}.`).join(' ');
-const state = p => p.status === 'live' ? both(p) : p.status === 'coming-soon' ? (p.price == null ? 'Coming soon' : `Coming soon, ${both(p)}`) : p.price == null ? 'Draft' : `Draft, ${both(p)}`; // HTML
+const state = p => p.status === 'free' ? 'Free' : p.status === 'live' ? both(p) : p.status === 'coming-soon' ? (p.price == null ? 'Coming soon' : `Coming soon, ${both(p)}`) : p.price == null ? 'Draft' : `Draft, ${both(p)}`; // HTML
 const mail = (subject, body = '') => `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
 // Opens WhatsApp with the message already typed. The buyer still presses send.
 const wa = text => `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -95,7 +96,10 @@ const btn = (href, label, cls = '') => `<a class="btn ${cls}" href="${esc(href)}
 const img = (i, eager) => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 const label = p => `${p.cta || (p.type === 'book' ? 'Get the book' : 'Get the templates')}${p.price == null ? '' : `, ${money(p)}`}`;
 // In the preview a draft's buttons lead to its offer. The last one has nowhere to go until there is a checkout link.
-const buy = (p, cls = '', last = false) => p.status === 'live'
+// A free book goes through its sign-up link once there is one. Until then the button opens a WhatsApp message that is already typed.
+const giftText = p => `Hi Joseph, please send me my free copy of ${p.title}.\n\nMy name:\nMy email:\nWhat I do:`;
+const gift = p => p.checkoutUrl || (p.gift ? `${p.url}#free-copy` : null) || (config.whatsapp ? wa(giftText(p)) : mail(`My free copy of ${p.title}`, giftText(p)));
+const buy = (p, cls = '', last = false) => p.status === 'free' ? btn(gift(p), p.cta || 'Get the free book', cls) : p.status === 'live'
   ? btn(checkout(p), label(p), cls)
   : p.status === 'coming-soon'
     ? btn(mail(p.launch?.subject || `Tell me when ${p.title} is out`, p.launch?.body || `Hi Joseph, please email me when ${p.title} is ready.`), p.launch?.cta || "Tell me when it's out", cls)
@@ -120,7 +124,7 @@ function object(p, { eager = false, name = false } = {}) {
 }
 
 // A product with "colors" brings its own palette. Everything inside .world picks it up.
-const skin = p => p.colors ? { cls: ` world${p.colors.pop ? ' pop' : ''}`, css: ` style="${esc(Object.entries({ royal: p.colors.accent, 'accent-2': p.colors.accent2, 'on-accent': p.colors.onAccent, midnight: p.colors.dark, ivory: p.colors.paper, sand: p.colors.mute, sky: p.colors.mute, ...(p.colors.pop && { 'pop-on': p.colors.pop }) }).map(([k, v]) => `--${k}:${v}`).join(';'))}"` } : { cls: '', css: '' };
+const skin = p => p.colors ? { cls: ` world${p.colors.pop ? ' pop' : ''}`, css: ` style="${esc(Object.entries({ royal: p.colors.accent, 'accent-2': p.colors.accent2, 'on-accent': p.colors.onAccent, midnight: p.colors.dark, ivory: p.colors.paper, sand: p.colors.mute, sky: p.colors.mute, ...(p.colors.pop && { 'pop-on': p.colors.pop }), ...(p.colors.words && { 'em-on': p.colors.words }) }).map(([k, v]) => `--${k}:${v}`).join(';'))}"` } : { cls: '', css: '' };
 
 /* ---------- schema, made from the same data as the page ---------- */
 const orgId = abs('/#studio'), personId = abs('/about/#joseph');
@@ -128,13 +132,13 @@ const org = clean({ '@type': 'Organization', '@id': orgId, name: config.studio, 
 const person = { '@type': 'Person', '@id': personId, name: founder.name, jobTitle: founder.role, url: abs('/about/'), sameAs: [founder.portfolio] };
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(u) })) });
 function productSchema(p) {
-  const book = p.type === 'book', live = p.status === 'live';
+  const book = p.type === 'book', live = p.status === 'live', free = p.status === 'free';
   const type = live ? (book ? ['Product', 'Book'] : 'Product') : (book ? 'Book' : 'CreativeWork');
   return clean({
     '@type': type, '@id': abs(p.url + '#product'), name: p.title, description: p.oneLiner, url: abs(p.url),
     image: [p.img, ...p.shots].filter(Boolean).map(i => abs(i.src)),
     author: book || !live ? { '@id': personId } : null,
-    bookFormat: book ? 'https://schema.org/EBook' : null,
+    bookFormat: book ? 'https://schema.org/EBook' : null, isAccessibleForFree: free || null,
     ...(live ? {
       sku: p.slug, category: p.category.label, brand: { '@type': 'Brand', name: config.studio },
       offers: { '@type': 'Offer', url: abs(p.url), price: p.price, priceCurrency: p.currency, availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': orgId } }
@@ -233,13 +237,29 @@ const kitArt = (p, x, i) => {
   return x.file ? `<div class="book slim"><div class="book-in"><div class="book-front">${pic}</div><div class="book-pages"></div><div class="book-back"></div></div></div>`
     : `<div class="leaf${page ? ' is-shot' : ''}"><div class="leaf-book">${p.img ? img({ ...p.img, alt: `Cover of ${p.title}` }) : drawnCover(p)}</div><div class="leaf-page">${pic}</div></div>`;
 };
-const reassure = p => p.status === 'coming-soon' ? '' : `${policies.refund ? `<p class="safe">${star()}<span>${esc(policies.refund.short)} <a href="/help/#refund">How refunds work</a></span></p>` : ''}`;
+const reassure = p => ['coming-soon', 'free'].includes(p.status) ? '' : `${policies.refund ? `<p class="safe">${star()}<span>${esc(policies.refund.short)} <a href="/help/#refund">How refunds work</a></span></p>` : ''}`;
 const offer = p => { const items = p.stack?.items || []; let f = 0; return `<section class="offer panel t-royal" id="get"${items.length > 2 ? ' data-kit' : ''}><div class="kit-stage">
   <h2>${words(p.stack?.title || (p.includes?.length ? 'Everything you get' : `Get ${p.title}`))}</h2>
   <div class="ticket"><div class="ticket-main">
   ${items.length ? `<svg width="0" height="0" class="defs" aria-hidden="true">${items.map((x, i) => x.art && x.art !== 'book' && !x.art.startsWith('preview') ? kitSymbol(`kit-${i}`, x, founder.name) : '').join('')}</svg><ol class="kit-list">${items.map((x, i) => `<li class="${x.file ? `k-${f++ % 5}` : 'k-page'}"><div class="kit-art">${shape('circle')}${kitArt(p, x, i)}</div><div class="kit-text">${x.tag ? `<p class="kit-tag">${esc(x.tag)}</p>` : ''}<h3>${esc(x.name).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</h3><p>${esc(x.text)}</p></div></li>`).join('')}</ol>` : p.includes?.length ? list(p.includes) : `<p>${esc(p.oneLiner)}</p>`}${p.guarantee ? `<p class="promise">${esc(p.guarantee)}</p>` : ''}</div>
-  <div class="ticket-stub">${p.status === 'coming-soon' ? `${p.price != null ? `${priceBlock(p)}` : ''}` + (p.launch ? `<h3>${esc(p.launch.title)}</h3><p>${esc(p.launch.line)}</p>` : '') : p.price != null ? `${priceBlock(p)}` : '<p class="price-wait">Price to be set</p>'}${buy({ ...p, price: null }, '', true)}${reassure(p)}${config.whatsapp ? `<p class="ask">${waLink(`Hi Joseph, I have a question about ${p.title}.`, 'Ask a question on WhatsApp')}</p>` : ''}${p.status === 'draft' ? '<p class="kit-note">Preview only. The button works once the Selar link is added.</p>' : ''}</div>
+  <div class="ticket-stub">${p.status === 'free' ? `<p class="price">Free</p><h3>${esc(p.launch.title)}</h3><p>${esc(p.launch.line)}</p>` : p.status === 'coming-soon' ? `${p.price != null ? `${priceBlock(p)}` : ''}` + (p.launch ? `<h3>${esc(p.launch.title)}</h3><p>${esc(p.launch.line)}</p>` : '') : p.price != null ? `${priceBlock(p)}` : '<p class="price-wait">Price to be set</p>'}${buy({ ...p, price: null }, '', true)}${reassure(p)}${p.status === 'free' && !p.checkoutUrl && !p.gift ? `<p class="ask"><a class="text-link" href="${esc(mail(`My free copy of ${p.title}`, giftText(p)))}">No WhatsApp? Ask by email</a></p>` : config.whatsapp ? `<p class="ask">${waLink(`Hi Joseph, I have a question about ${p.title}.`, 'Ask a question on WhatsApp')}</p>` : ''}${p.status === 'draft' ? '<p class="kit-note">Preview only. The button works once the Selar link is added.</p>' : ''}</div>
   </div></div></section>`; };
+// The sign-up form for a free book. It is a plain form, so it works without JavaScript.
+const claim = p => p.status !== 'free' || !p.gift || p.checkoutUrl ? '' : `<section class="claim panel t-sky" id="free-copy" tabindex="-1" aria-labelledby="claim-h"><div class="claim-in">
+  <div class="claim-say"><h2 id="claim-h">${words(p.claim?.title || 'Get your *free copy*')}</h2><p class="lede">${esc(p.claim?.line || 'Tell Joseph who you are, and the download starts.')}</p></div>
+  <form class="claim-form" method="post" action="/api/free-book">
+    <p class="claim-bad" id="check-details" role="alert">Please check your name and email, then try again.</p>
+    <p class="claim-bad" id="try-again" role="alert">Something went wrong on our side. Please try again${config.whatsapp ? `, or <a href="${esc(wa(giftText(p)))}" target="_blank" rel="noopener">ask on WhatsApp</a>` : ''}.</p>
+    <input type="hidden" name="book" value="${p.slug}">
+    <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+    <label>Your email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label>
+    <label><span>WhatsApp number <small>(if you like)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="claim-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="claim-tick"><input type="checkbox" name="tips" value="1"><span>Send me tips and news about new books. I can stop at any time.</span></label>
+    <button class="btn" type="submit"><span>Download the book</span>${arrow}</button>
+    <p class="claim-note">Joseph keeps your details to know who has the book. He doesn't sell them. To have them deleted, write to <a href="mailto:${config.contactEmail}">${config.contactEmail}</a>.</p>
+  </form>
+</div></section>`;
 const push = (p, x, cls) => x?.title ? `<section class="${cls} panel"><div><h2>${words(x.title)}</h2><p class="lede">${esc(x.line)}</p>${buy(p)}</div>${cls.includes('close') ? `<div class="close-art">${art(p)}</div>` : ''}</section>` : '';
 // Other products stay small here, so this page keeps selling its own.
 const mini = p => `<li${skin(p).css} class="mini${skin(p).cls}"><a href="${p.url}"><span class="mini-pic">${p.img ? img({ ...p.img, alt: `Cover of ${p.title}` }) : p.type === 'book' ? drawnCover(p) : drawnSheet(0, p)}</span><span><b>${esc(p.title)}</b><span>${esc(p.when || p.oneLiner)}</span></span>${arrow}</a></li>`;
@@ -247,6 +267,10 @@ const divider = `<div class="divider wrap" aria-hidden="true">${star()}</div>`;
 const list = (a, f = esc) => `<ul>${a.map(x => `<li>${f(x)}</li>`).join('')}</ul>`;
 const { policies } = config;
 const policyRows = [['How you pay', 'payment'], ['Delivery', 'delivery'], ['Refunds', 'refund'], ['What you may do with the files', 'licence']].filter(([, k]) => policies[k]);
+
+// Says what is free, as soon as something is.
+const gifts = products.filter(p => p.status === 'free');
+if (gifts.length) config.faq.splice(2, 0, { q: 'Is anything free?', a: `Yes. ${gifts.map(p => p.title).join(' and ')} is a gift from Joseph. You can get your copy today, and you don't pay anything.` });
 
 /* ---------- home ---------- */
 const H = config.home;
@@ -304,7 +328,7 @@ for (const p of [...products, ...(onSale ? [onSale] : [])]) {
   const reviews = (p.reviews || []).filter(r => r.quote && r.name);
   const faqs = (p.faq || []).filter(f => f.q && f.a);
   const plain = { book: 'Book', canva: 'Canva templates', photoshop: 'Photoshop templates' }[p.type];
-  const facts = { ...p.facts, ...(p.status === 'live' ? { Price: money(p) } : p.status === 'coming-soon' ? { Status: 'Coming soon', ...(p.price != null && { Price: money(p) }) } : {}) };
+  const facts = { ...p.facts, ...(p.status === 'free' ? { Price: 'Free' } : p.status === 'live' ? { Price: money(p) } : p.status === 'coming-soon' ? { Status: 'Coming soon', ...(p.price != null && { Price: money(p) }) } : {}) };
   const full = `${p.title}: ${plain} by ${founder.name}`;
   page(p.url, {
     section: `/${p.category.id}/`, sample: !!p.sampleOf,
@@ -321,11 +345,12 @@ for (const p of [...products, ...(onSale ? [onSale] : [])]) {
     <p class="lede">${esc(p.oneLiner)}</p>
     <div class="p-act" data-buy>${buy(p)}${p.sample ? `<a class="text-link" href="${p.url}sample.pdf">Read a free sample</a>` : ''}</div>
     ${payLine(p) ? `<p class="fine">${esc(payLine(p))}</p>` : ''}
-    ${policies.refund && p.status !== 'coming-soon' ? `<p class="fine">${esc(policies.refund.short)} <a href="/help/#refund">See how refunds work</a></p>` : ''}
+    ${policies.refund && !['coming-soon', 'free'].includes(p.status) ? `<p class="fine">${esc(policies.refund.short)} <a href="/help/#refund">See how refunds work</a></p>` : ''}
   </div>
   <div class="p-art">${art(p, { eager: true, name: true })}</div>
 </div></section>
-<dl class="facts wrap">${Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Price' ? both(p) : esc(v)}</dd></div>`).join('')}</dl>
+<dl class="facts wrap">${Object.entries(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Price' && p.price != null ? both(p) : esc(v)}</dd></div>`).join('')}</dl>
+${claim(p)}
 ${p.problem?.title && p.problem.body?.length ? `<section class="problem panel"><h2>${words(p.problem.title)}</h2><div>${p.problem.body.map(x => `<p>${rich(x)}</p>`).join('')}</div></section>` : ''}
 ${inside ? `<section class="deck inside" data-deck><div class="deck-stage wrap"><h2>${words(inside.title || "What's inside")}</h2><ol>${inside.items.map(i => `<li>${hook(i)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p>${credit(i)}</li>`).join('')}</ol></div></section>` : ''}
 ${p.rungs ? `<section class="rungs wrap"><h2>${words(p.rungs.title)}</h2>${p.rungs.line ? `<p class="lede">${esc(p.rungs.line)}</p>` : ''}<ol>${p.rungs.items.map(x => `<li><b>${esc(x.tag)}</b><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol></section>` : ''}
@@ -337,7 +362,8 @@ ${p.forYou?.length ? `<section class="fit wrap"><div><h2>${words("It's *for you*
 ${p.maker ? `<section class="maker panel t-midnight"><div class="maker-in"><blockquote>${words(p.maker)}</blockquote><div><p>${esc(founder.name)}, ${esc(founder.role.toLowerCase())} in ${esc(founder.city)}.</p><p><a class="text-link" href="/about/">Read about Joseph</a></p></div></div></section>` : ''}
 ${reviews.length ? `<section class="reviews wrap"><h2>What readers say</h2>${reviews.map(r => `<figure><blockquote>${esc(r.quote)}</blockquote><figcaption>${esc(r.name)}${r.role ? `, ${esc(r.role)}` : ''}</figcaption></figure>`).join('')}</section>` : ''}
 ${offer(p)}
-${p.status !== 'coming-soon' && policies.payment && policies.delivery && policies.refund ? `<section class="then wrap"><h2>${words('What happens *when you buy*')}</h2><ol>${[['You pay', "Mobile money or card, on Selar's secure page. This store never sees your PIN or card number."], ['Check your email', policies.delivery.short], ['You have 30 days', policies.refund.short]].map(([n, x], i) => `<li><b>${i + 1}</b><h3>${n}</h3><p>${esc(x)}</p></li>`).join('')}</ol></section>` : ''}
+${p.steps?.length ? `<section class="then wrap"><h2>${words('How you *get it*')}</h2><ol>${p.steps.map((x, i) => `<li><b>${i + 1}</b><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol></section>` : ''}
+${!['coming-soon', 'free'].includes(p.status) && policies.payment && policies.delivery && policies.refund ? `<section class="then wrap"><h2>${words('What happens *when you buy*')}</h2><ol>${[['You pay', "Mobile money or card, on Selar's secure page. This store never sees your PIN or card number."], ['Check your email', policies.delivery.short], ['You have 30 days', policies.refund.short]].map(([n, x], i) => `<li><b>${i + 1}</b><h3>${n}</h3><p>${esc(x)}</p></li>`).join('')}</ol></section>` : ''}
 ${faqBlock(faqs, 'Questions people ask first')}
 ${push(p, p.close, 'close t-royal')}
 ${creditNote(p.thinkers)}
@@ -347,11 +373,33 @@ ${`<div class="sticky${skin(p).cls}"${skin(p).css} data-sticky inert><p><b>${esc
   });
 }
 
+/* ---------- free book pages ----------
+   The sign-up opens this page with a code in the address. The code makes the download link work. */
+for (const p of products.filter(p => p.status === 'free' && p.gift && !p.checkoutUrl)) {
+  const t = p.thanks || {}, next = products.find(x => x.slug === t.next);
+  page(`/free/${p.slug}/`, {
+    title: `Your free copy of ${p.title}`.slice(0, 60), desc: `Download your free copy of ${p.title} and see three things to do first.`, noindex: true,
+    head: p.theme || 'midnight', headSkin: skin(p), paper: p.colors?.paper,
+    body: `<div class="page thanks${skin(p).cls}"${skin(p).css}>
+<section class="p-hero t-${p.theme || 'midnight'}"><div class="p-hero-in">
+  <div class="p-text">
+    <h1 class="open">${words('Here is *your book.*')}</h1>
+    <p class="lede" data-got>The download starts by itself. If it doesn't, press the button.</p>
+    <div class="p-act"><a class="btn" href="${p.url}#free-copy" data-get="/get/${p.slug}">Download the book${arrow}</a>${waLink(`Hi Joseph, my download of ${p.title} didn't work.`, 'Not working? Tell us on WhatsApp')}</div>
+  </div>
+  <div class="p-art">${art(p, { eager: true })}</div>
+</div></section>
+<section class="then wrap"><h2>${words('Three things *to do now*')}</h2><ol>${(t.steps || []).map((x, i) => `<li><b>${i + 1}</b><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ol></section>
+</div>
+${next ? `<div class="page${skin(next).cls}"${skin(next).css}><section class="next" aria-labelledby="next-h"><div class="next-art t-royal">${art(next)}</div><div class="next-text"><p class="kit-tag">What to read next</p><h2 id="next-h">${esc(next.title)}</h2><p class="lede">${esc(t.nextLine || next.oneLiner)}</p><p class="price">${state(next)}</p><div class="p-act"><a class="btn" href="${next.url}">See what's inside${arrow}</a></div></div></section></div>` : ''}`
+  });
+}
+
 /* ---------- thank-you pages ----------
    Selar sends each buyer here after paying. Hidden from search. Never put a download link here: anyone with the address can open it. */
 const thanksUrl = p => `/thank-you/${p.slug}/`;
-for (const p of products.filter(p => drafts || p.status === 'live')) {
-  const t = p.thanks || {}, open = x => x.slug !== p.slug && (drafts ? x.status !== 'coming-soon' : x.status === 'live');
+for (const p of products.filter(p => p.status !== 'free' && (drafts || p.status === 'live'))) {
+  const t = p.thanks || {}, open = x => x.slug !== p.slug && (drafts ? !['coming-soon', 'free'].includes(x.status) : x.status === 'live');
   const next = products.find(x => x.slug === t.next && open(x)) || products.find(x => open(x) && x.type === p.type);
   const lost = mail(`I bought ${p.title} but have no email`, `Hi Joseph, I paid for ${p.title} and can't find the email. I paid with this address: `);
   const steps = [['Open the email', `Selar sends ${p.title} to the email address you paid with. Check your spam or promotions folder too.`], ['Save your copy', 'Download it to your phone or computer now, so you always have it.'], ['Start here', t.start || 'Open the first page and read for ten minutes today.']];

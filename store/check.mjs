@@ -39,6 +39,13 @@ for (const build of ['dist', 'dist-preview']) {
 const real = existsSync(path.join(here, 'dist')) ? readdirSync(path.join(here, 'dist'), { recursive: true }).join('\n') : '';
 for (const p of loadProducts({ drafts: true })) {
   if (p.status === 'draft') { if (real.includes(p.slug + path.sep)) errors.push(`${p.slug} is a draft but it is in dist`); continue; }
+  if (p.hold) { todo.push(`${p.slug}: the page is ready but on hold. Take "hold" out of product.json to put it online`); if (real.includes(p.slug + path.sep)) errors.push(`${p.slug} is on hold but it is in dist`); }
+  if (p.gift && p.status !== 'free') errors.push(`${p.slug}: "gift" gives the whole file away, so it only belongs on a free product`);
+  if (p.status === 'free') {
+    if (!p.gift && !p.checkoutUrl) todo.push(`${p.slug}: no "gift" file, so the button opens WhatsApp`);
+    if (p.price != null) errors.push(`${p.slug}: a free product must not have a price`);
+    if (!p.launch?.title || !p.launch?.line) errors.push(`${p.slug}: say how people get it in "launch"`);
+  }
   if (p.status === 'live') {
     if (!(p.price > 0)) errors.push(`${p.slug}: live products need a price`);
     if (!/^[A-Z]{3}$/.test(p.currency || '')) errors.push(`${p.slug}: live products need a currency, such as USD or GHS`);

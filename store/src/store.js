@@ -338,5 +338,22 @@ if (bar && act) {
   });
   io.observe(act);
   if (ticket) io.observe(ticket);
+  const claim = document.querySelector('.claim'); if (claim) io.observe(claim);
   io.observe(document.querySelector('.foot'));
+}
+
+// Free book: one press sends the form once, and the next page starts the download by itself.
+const claimForm = document.querySelector('.claim-form');
+if (claimForm) {
+  const go = claimForm.querySelector('.btn'), say = go.firstElementChild, first = say.textContent;
+  claimForm.addEventListener('submit', e => { if (go.getAttribute('aria-busy') === 'true') return e.preventDefault(); go.setAttribute('aria-busy', 'true'); say.textContent = 'Getting your book...'; });
+  addEventListener('pageshow', () => { go.removeAttribute('aria-busy'); say.textContent = first; });
+}
+const got = document.querySelector('[data-get]');
+if (got) {
+  const code = new URLSearchParams(location.search).get('t');
+  if (code) {
+    got.href = `${got.dataset.get}?t=${encodeURIComponent(code)}`;
+    if (!sessionStorage.getItem(code)) { sessionStorage.setItem(code, '1'); setTimeout(() => { location.href = got.href; }, 900); }
+  } else document.querySelector('[data-got]').textContent = 'Go to the book page and type your name and email. The download starts straight after.', got.firstChild.textContent = 'Go to the book page';
 }

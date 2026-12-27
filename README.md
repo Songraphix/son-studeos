@@ -35,6 +35,10 @@ It needs Node 22 or newer and nothing else.
 
 Cloudflare Pages project `son-studeos`: root directory `store`, build command `npm run deploy-build`, output folder `dist`.
 
+## Sign-ups for free books
+
+`store/functions/` runs on Cloudflare. It needs a D1 database bound as `DB` and a secret named `SIGNUPS_KEY`. The table makes itself. Free books are the only full files in this repo.
+
 ## Never put these here
 
 Paid product files, unreleased products, customer details, passwords or API keys.

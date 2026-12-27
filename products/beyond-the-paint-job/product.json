@@ -1,0 +1,191 @@
+{
+  "status": "free",
+  "type": "book",
+  "title": "Beyond the Paint Job",
+  "titleMarked": "Beyond the *Paint Job*",
+  "subtitle": "How to stop competing on price and build a brand people love, trust and choose",
+  "headline": "Your logo is the paint. *This is about the bus.*",
+  "oneLiner": "A free short book for people who run a small business. Find out what your brand stands for, then turn it into two things you do each week.",
+  "seoTitle": "Beyond the Paint Job: A Free Book on Branding",
+  "seoDescription": "Beyond the Paint Job is a free book by Joseph Digba for small business owners. Four short chapters on branding, with pages you fill in. Get your copy.",
+  "when": "I have a logo. Why do customers still pick the cheaper one?",
+  "price": null,
+  "currency": "GHS",
+  "priceUsd": null,
+  "checkoutUrl": null,
+  "cta": "Get the free book",
+  "launch": {
+    "title": "Yours in a minute",
+    "line": "Type your name and email on this page, and the PDF downloads to your phone or computer."
+  },
+  "facts": {
+    "Author": "Joseph Digba",
+    "Format": "Digital book, PDF",
+    "Length": "41 pages, 4 chapters",
+    "Pages to fill in": "7"
+  },
+  "problem": {
+    "title": "*Same rice,* same beans, same price.",
+    "body": [
+      "Picture two waakye sellers side by side in Accra. One pot is empty by noon. The other is almost full. ==The rice did not make that queue.== The way she treats people did.",
+      "Many owners pay for a logo and three colours, and then hear “your price is too high” all the same. Paint can make a person look at your trotro. *The ride decides if they come back.*"
+    ]
+  },
+  "stack": {
+    "title": "What *you get* in the book",
+    "items": [
+      {
+        "name": "The full book",
+        "text": "41 pages in plain English, with four short chapters. You can read it in one sitting.",
+        "tag": "The book",
+        "art": "book"
+      },
+      {
+        "name": "The brand perception audit",
+        "text": "You don't know how customers see you. Answer four questions and compare your paint with your ride.",
+        "tag": "Inside the book",
+        "art": "preview-2"
+      },
+      {
+        "name": "Your brand DNA",
+        "text": "You sound like the shop next door. Find your purpose, your red lines and your one word.",
+        "tag": "Inside the book",
+        "art": "preview-3"
+      },
+      {
+        "name": "The way out of the drawer",
+        "text": "You made a plan and nobody uses it. Follow four steps to turn it into work you can repeat.",
+        "tag": "Inside the book",
+        "art": "preview-4"
+      },
+      {
+        "name": "The 30-day tracker",
+        "text": "You start, then you stop. Choose two weekly actions and tick each day you do something.",
+        "tag": "Inside the book",
+        "art": "preview-5"
+      },
+      {
+        "name": "Your brand on one page",
+        "text": "Your answers are all over the place. Put the best ones on one page and keep it where you work.",
+        "tag": "Inside the book",
+        "art": "preview-6"
+      }
+    ]
+  },
+  "inside": {
+    "title": "What *you do* in each chapter",
+    "items": [
+      {
+        "name": "Two pots of waakye",
+        "hook": "I paid for a logo. Do I have a brand now?",
+        "text": "See what a brand is, then check how your business looks and feels to a customer."
+      },
+      {
+        "name": "Find your compass",
+        "hook": "What do we stand for, apart from the money?",
+        "text": "Write your purpose, draw three red lines and pick the one word people should feel."
+      },
+      {
+        "name": "Take it out of the drawer",
+        "hook": "We have a plan. Nobody opens it.",
+        "text": "Turn your answers into rules, tools and two things you do each week for 30 days."
+      },
+      {
+        "name": "Steer the ship",
+        "hook": "If I keep cutting the price, what happens to my name?",
+        "text": "Learn how a name loses its worth, and do a one-hour health check every three months."
+      }
+    ]
+  },
+  "change": {
+    "before": [
+      "You think the logo is the brand",
+      "You cut your price to win the customer",
+      "You post when you remember"
+    ],
+    "after": [
+      "You can say ==what you stand for== in one sentence",
+      "You give people ==a reason to pick you== besides the price",
+      "You have ==two things you do each week==, and you keep them"
+    ]
+  },
+  "forYou": [
+    "Owners of small shops, food businesses and service businesses",
+    "Freelancers who keep hearing “your price is too high”",
+    "People about to pay for a logo or a new look",
+    "Readers who want examples from places like Accra and Nairobi"
+  ],
+  "notForYou": [
+    "Anyone who wants to learn how to draw logos",
+    "Big companies with a brand team",
+    "Anyone who wants to read and skip the exercises"
+  ],
+  "maker": null,
+  "reviews": [],
+  "includes": [],
+  "guarantee": null,
+  "faq": [
+    {
+      "q": "Is it really free?",
+      "a": "Yes. You don't pay anything and you don't enter any card details."
+    },
+    {
+      "q": "What happens to my name and email?",
+      "a": "They are saved so Joseph knows who has the book. He sends you tips and news only if you tick that box, and you can stop at any time. Your details are not sold. Write to support@sonstudeos.com to have them deleted."
+    },
+    {
+      "q": "Can I fill in the pages on my phone?",
+      "a": "The boxes can be typed in. Open the PDF in an app that supports forms, such as the free Adobe Acrobat Reader. You can also print the pages and write on them."
+    },
+    {
+      "q": "Do I need to know anything about branding?",
+      "a": "No. The book explains each term in plain words, and there is a list of 18 of them at the back."
+    },
+    {
+      "q": "Can I share it?",
+      "a": "Please send people to this page so they get their own copy. You can't sell the book or change it."
+    }
+  ],
+  "theme": "royal",
+  "colors": {
+    "accent": "#0F45DA",
+    "accent2": "#0B37B3",
+    "onAccent": "#FFFFFF",
+    "dark": "#0F111D",
+    "paper": "#F6F2EA",
+    "mute": "#CDE4FF",
+    "words": "#CDE4FF"
+  },
+  "nudge": {
+    "title": "Check *the bus* before you pay for more paint.",
+    "line": "The book is free, and the first exercise is four questions."
+  },
+  "close": {
+    "title": "Start with *four questions*.",
+    "line": "Download your free copy and fill in the first page today."
+  },
+  "gift": "gift.pdf",
+  "claim": {
+    "title": "Get your *free copy*",
+    "line": "Type your name and email. The download starts straight after."
+  },
+  "thanks": {
+    "steps": [
+      {
+        "name": "Save it",
+        "text": "Find the PDF in your downloads. Move it somewhere you will see it again."
+      },
+      {
+        "name": "Open it in a PDF app",
+        "text": "To type on the pages, use an app that supports forms, such as the free Adobe Acrobat Reader. Or print them."
+      },
+      {
+        "name": "Start with page 12",
+        "text": "Check the bus: four questions about how customers see your business."
+      }
+    ],
+    "next": "sell-without-selling",
+    "nextLine": "You know what your business stands for. This one helps you sell it without feeling pushy."
+  },
+  "updated": "2026-12-27"
+}

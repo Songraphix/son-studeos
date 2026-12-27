@@ -29,14 +29,15 @@ export function loadProducts({ drafts = false } = {}) {
         mockup: find(files, 'mockup'),
         partFiles: files.filter(f => /^part-\d+\./.test(f) && IMG.test(f)).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))),
         previews: files.filter(f => /^preview-\d+\./.test(f) && IMG.test(f)).sort((a, b) => parseInt(a.slice(8)) - parseInt(b.slice(8))),
+        gift: p.gift && existsSync(path.join(dir, p.gift)) ? p.gift : null, // the free book itself, given after a sign-up
         sample: files.includes('sample.pdf') ? 'sample.pdf' : null,
         // Newest edit of anything shown on the page.
         updated: p.updated || new Date(Math.max(...files.filter(f => f === 'product.json' || f === 'sample.pdf' || IMG.test(f)).map(f => statSync(path.join(dir, f)).mtimeMs))).toISOString().slice(0, 10)
       };
     })
-    .filter(p => drafts || p.status === 'live' || p.status === 'coming-soon')
+    .filter(p => drafts || (!p.hold && ['live', 'free', 'coming-soon'].includes(p.status))) // "hold": true keeps a finished page in the preview only
     .sort((a, b) => (b.slug === config.featured) - (a.slug === config.featured)
-      || ['live', 'coming-soon', 'draft'].indexOf(a.status) - ['live', 'coming-soon', 'draft'].indexOf(b.status)
+      || ['live', 'free', 'coming-soon', 'draft'].indexOf(a.status) - ['live', 'free', 'coming-soon', 'draft'].indexOf(b.status)
       || a.title.localeCompare(b.title));
 }
 
