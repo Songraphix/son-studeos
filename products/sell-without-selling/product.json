@@ -6,8 +6,9 @@
   "headline": "Win clients without ==pitching, begging or feeling fake==.",
   "oneLiner": "For freelancers and service providers who hate selling. Seven steps that use story and value in place of pressure.",
   "seoDescription": "Sell Without Selling is a book by Joseph Digba for freelancers and service providers who hate pitching. 8 chapters, a workbook and email templates.",
-  "price": null,
+  "price": 149,
   "currency": "GHS",
+  "priceUsd": 15,
   "checkoutUrl": null,
   "theme": "royal",
   "art": {
@@ -130,7 +131,7 @@
   "faq": [
     {
       "q": "When can I buy it?",
-      "a": "It is coming soon. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+      "a": "It is coming soon. It will cost GHS 149, or $15 outside Ghana. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
     },
     {
       "q": "I'm shy. Will this work for me?",
@@ -249,6 +250,5 @@
       "line": "The book is coming soon. Joseph will email you when the book and its five files go on sale."
     }
   },
-  "priceUsd": null,
   "updated": "2026-12-27"
 }

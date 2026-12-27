@@ -5,8 +5,9 @@
   "subtitle": "How to create, price and sell digital products that people can't refuse",
   "headline": "Turn what you know into ==an offer people want to buy==.",
   "oneLiner": "Build, price and launch a digital product, from picking the buyer to making the second sale.",
-  "price": null,
+  "price": 99,
   "currency": "GHS",
+  "priceUsd": 10,
   "checkoutUrl": null,
   "theme": "royal",
   "art": {
@@ -242,7 +243,7 @@
   "faq": [
     {
       "q": "When can I buy it?",
-      "a": "It is coming soon. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
+      "a": "It is coming soon. It will cost GHS 99, or $10 outside Ghana. There is no release date yet. Join the launch list and Joseph will email you when it goes on sale."
     },
     {
       "q": "Do I need a product already?",
@@ -291,6 +292,5 @@
       "line": "The book is coming soon. Joseph will email you when the book goes on sale."
     }
   },
-  "priceUsd": null,
   "updated": "2026-12-27"
 }
