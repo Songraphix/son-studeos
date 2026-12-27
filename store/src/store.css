@@ -583,10 +583,10 @@ html { scroll-padding-top: 92px; }
 .by-note { margin-top: var(--gap); }
 /* Thank-you page: one book to buy next, in its own colours. */
 .thanks .p-text .lede { margin-top: 26px; } .thanks .then { padding-block: var(--gap); } .thanks .nudge { margin-bottom: 0; }
-.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col); align-items: center; max-width: 1920px; margin: auto; padding: var(--gap) var(--edge); }
+section.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col); align-items: center; max-width: 1920px; margin: auto; padding: var(--gap) var(--edge); }
 .next-art { background: var(--bg); color: var(--ink); border-radius: var(--r); padding: clamp(24px, 3vw, 48px); } .next-art .stand { width: min(100%, 400px); margin-inline: auto; } .pop .next-art { --shape: var(--pop-on); }
-.next-text { display: grid; justify-items: start; gap: 18px; } .next h2 { font-size: clamp(34px, 4.4vw, 66px); } .next .p-act { margin-top: 6px; }
-@media (max-width: 760px) { .next { grid-template-columns: minmax(0, 1fr); row-gap: 28px; } .next-art .stand { width: min(100%, 260px); } }
+.next-text { display: grid; justify-items: start; gap: 18px; } section.next h2 { font-size: clamp(34px, 4.4vw, 66px); } .next .p-act { margin-top: 6px; }
+@media (max-width: 760px) { section.next { grid-template-columns: minmax(0, 1fr); row-gap: 28px; } .next-art .stand { width: min(100%, 260px); } }
 /* the rest of the store, kept small */
 .related { padding-block: 40px 72px; } .related h2 { font-size: 22px; padding-bottom: 14px; } .related ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gut); }
 .mini a { display: grid; grid-template-columns: 52px minmax(0, 1fr) 22px; gap: 18px; align-items: center; padding: 14px 20px 14px 14px; border-radius: 24px; background: var(--sand); color: var(--midnight); text-decoration: none; transition: background-color .4s ease; } .mini-pic > * { width: 52px; border-radius: 4px; } .mini b { display: block; font-weight: var(--w-title); line-height: 1.2; } .mini span span { font-size: 15px; line-height: 1.35; color: color-mix(in srgb, var(--midnight) 80%, #fff); } .mini .arrow { width: 22px; transition: translate .6s var(--lift); }
@@ -718,3 +718,63 @@ tbody th { width: 34%; }
 
 .ask { margin-top: 14px; }
 .thanks .p-act { flex-wrap: wrap; gap: 14px 28px; }
+
+.nb { white-space: nowrap; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .win-book:hover .stand > .shape { scale: 1.02; } } /* no closer, or it covers the word under it */
+
+/* PHONE. The one place that sets how the store sits on a small screen.
+   Page text starts 24px in. Cards sit 10px from the edge of the screen and keep 26px clear inside. Nothing goes tighter than that. */
+@media (max-width: 760px) {
+  :root { --edge: 24px; --gut: 10px; --pin: 26px; --r: 32px; --gap: 72px; }
+
+  /* first screen */
+  .front-in { padding-top: 16px; } .front-text { padding: 20px calc(var(--edge) - var(--gut)) 44px; }
+  .front h1 { font-size: clamp(40px, 12.2vw, 80px); line-height: .96; } .lede { font-size: 18px; line-height: 1.5; }
+  .win-book { padding: 34px var(--pin) 32px; gap: 30px; } .win-book .stand { width: 84%; animation: none; } .win-book h2 { font-size: 32px; } .win-book p { max-width: 17em; margin-inline: auto; text-wrap: balance; }
+  :is(.win, .tile, .p-art):hover .stand > .shape:is(.s-circle, .s-arch, .shape) { scale: 1; } /* the shape never grows into the words */
+  .win-canva, .win-photoshop { grid-column: 1 / -1; display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 22px; padding: 20px var(--pin) 20px 20px; }
+  .win-canva .stand, .win-photoshop .stand { width: 104px; } .win-canva h2, .win-photoshop h2 { font-size: clamp(18px, 5.1vw, 22px); } .win-canva p, .win-photoshop p { line-height: 1.4; }
+
+  /* product cards: the cover first, like a shelf, then the words, then one wide button */
+  .shop-head { padding-bottom: 32px; row-gap: 16px; } .shop-head p { font-size: 18px; }
+  .tile.tile, .tile.tile:first-child { padding: 30px var(--pin); gap: 28px; }
+  .tile-art { order: -1; } .tile-art .stand { width: min(100%, 290px); } .tile-text { gap: 14px; } .tile-title { font-size: 32px; letter-spacing: -.025em; }
+  .tile .btn, .p-act .btn, .nudge .btn, .close .btn, .front .btn, .next .btn { width: 100%; max-width: 440px; justify-content: center; } .tile .btn { margin-top: 8px; }
+  .pick h2 { padding-bottom: 26px; } .pick a { padding: 24px var(--pin); gap: 10px; } .pick-get { font-size: 17px; }
+
+  .path h2 { font-size: 32px; } .path ol { margin-top: 36px; gap: 36px; } .path li { grid-template-columns: 60px 1fr; column-gap: 20px; }
+  .node { width: 60px; height: 60px; font-size: 24px; } .node .star { width: 74px; } .path li h3 { font-size: 23px; margin: 4px 0 6px; } .path li:not(:last-child)::before { top: 70px; bottom: -26px; left: 27px; }
+  .maker-in { row-gap: 32px; } .maker blockquote { font-size: clamp(36px, 10.6vw, 60px); line-height: 1.06; }
+  .faq { row-gap: 28px; } .faq details p { padding-right: 24px; }
+
+  /* book page */
+  .p-hero h1 { font-size: clamp(42px, 12.2vw, 80px); line-height: .96; } .crumb { margin-bottom: 24px; } .p-head { margin: 22px 0 12px; } .p-act { margin-top: 28px; }
+  .p-art .stand { width: min(100%, 330px); } .facts { gap: 26px 20px; }
+  .problem { row-gap: 26px; } .problem h2, .nudge h2, .close h2 { font-size: clamp(34px, 9.6vw, 60px); line-height: 1.03; } .problem p { font-size: 18px; } .problem mark { line-height: 1.7; }
+  .nudge > div, .close > div { padding-block: 48px; } .change > div { padding-block: 48px; } .fit { row-gap: 48px; }
+  .deck.on li { padding-inline: 26px; } .rungs li { padding: 28px var(--pin); }
+  .offer h2 { padding-inline: 14px; } .ticket > div, .offer.pin .ticket > div { padding-inline: 24px; } .kit-text p:not(.kit-tag) { max-width: none; }
+  .by-note { font-size: 16px; } .pop .by-note { padding-left: 20px; }
+  .related h2 { font-size: 26px; padding-bottom: 20px; } .related { padding-block: 56px 72px; } .mini a { padding: 16px 20px 16px 16px; }
+
+  /* one bar at a time: reading down shows the buy bar where the thumb rests, scrolling up brings the menu back under it */
+  .sticky, .world.sticky { inset: auto 12px var(--dock-b); min-height: 64px; border-radius: 34px; padding: 8px 8px 8px 24px; gap: 14px; box-shadow: 0 12px 30px -14px #05081890; }
+  .sticky.on { translate: 0 -64px; } :root:has(.is-down) .sticky.on { translate: 0 0; }
+  .top nav { transition: height .55s var(--glide), width .55s var(--glide), translate .55s var(--glide); }
+  :root:has(.sticky.on):not(:has(:is(.deck, .offer).live)) .top.is-down nav { translate: 0 calc(100% + var(--dock-b) + 20px); }
+  :root:has(:is(.deck, .offer).live) .sticky.on { translate: 0 calc(100% + 120px); }
+  .sticky b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sticky p { white-space: nowrap; } .sticky p > span:not(.btn) { font-size: 20px; font-weight: var(--w-title); letter-spacing: -.02em; color: var(--ivory); }
+  .sticky .usd { font-size: 16px; letter-spacing: 0; } .sticky .btn { white-space: nowrap; padding-inline: 20px; gap: 8px; }
+
+  @media (max-width: 385px) { .sticky .btn .arrow { display: none; } .sticky, .world.sticky { padding-left: 20px; } .deck.on .deck-all { white-space: nowrap; } }
+  @media (max-width: 345px) { .sticky .usd { display: none; } }
+
+  /* footer */
+  .foot { padding-top: 40px; } .row { padding-inline: calc(var(--edge) - 7px); } .foot-in { display: block; padding: 40px var(--edge) 44px; } .foot-line { max-width: none; color: #C3CAD8; }
+  .foot nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 32px; } .foot nav a { justify-self: stretch; background: none; border-top: 1px solid #ffffff24; padding: 13px 0; min-height: 52px; font-size: 18px; color: #C3CAD8; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* on a phone things settle quickly, so a fast scroll never meets an empty screen */
+  .rise { transition: opacity .4s ease, translate .6s var(--glide), scale .6s var(--lift); } .rise.wait { translate: 0 22px; }
+  .tile .stand { animation-name: arrive-near; animation-range: entry 0% entry 90%; } @keyframes arrive-near { from { translate: 0 18px; scale: .93; } }
+}

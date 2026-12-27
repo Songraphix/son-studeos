@@ -210,7 +210,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
       io.unobserve(el);
       setTimeout(() => el.classList.remove('rise'), 1500);
     }
-  }, { rootMargin: '0px 0px -6% 0px' });
+  }, { rootMargin: innerWidth <= 760 ? '0px 0px 14% 0px' : '0px 0px -6% 0px' });
   const below = [...document.querySelectorAll('main h2, .tile, .pick li, .path, .rungs li, .part, .shots, .change > div, .ticket, .inside li, .fit li, .faq details')]
     .filter(el => el.getBoundingClientRect().top >= innerHeight && !(el.closest('.deck.on') && !el.matches('h2')));
   for (const el of below) {

@@ -204,7 +204,7 @@ ${bare ? `<footer class="co-foot wrap"><p>${esc(config.name)}, ${esc(founder.cit
 /* ---------- blocks ---------- */
 const tile = (p, h) => `<article class="tile t-${p.theme || 'midnight'} k-${p.type}${skin(p).cls}"${skin(p).css}>
   <div class="tile-text">
-    <${h} class="tile-title"><a href="${p.url}">${esc(p.title)}</a></${h}>
+    <${h} class="tile-title"><a href="${p.url}">${esc(p.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</a></${h}>
     <p>${esc(p.oneLiner)}</p>
     <p class="tile-meta"><span>${esc(p.category.label.replace(/s$/, ''))}</span><span>${state(p)}</span></p>
     <span class="btn small" aria-hidden="true">See ${p.type === 'book' ? 'the book' : 'the templates'}${arrow}</span>
