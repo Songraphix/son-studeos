@@ -1,4 +1,6 @@
 @font-face { font-family: "Alan Sans"; font-weight: 300 900; src: url(/assets/fonts/AlanSans.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(/assets/fonts/InstrumentSerif-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(/assets/fonts/InstrumentSerif-400i.woff2) format("woff2"); font-display: swap; }
 /* KraitiveSon palette. Black and ivory carry the page; ember, royal and sky take turns. */
 :root {
   --midnight: #0F111D; --navy: #171C2A; --royal: #0F45DA; --electric: #0176FD; --ember: #ED6C25;
@@ -38,11 +40,12 @@ h1 { font-weight: var(--w-big); }
 h3, h4 { font-weight: var(--w-small); letter-spacing: -.02em; line-height: 1.15; }
 h2 { font-size: clamp(34px, 4.6vw, 68px); }
 p { text-wrap: pretty; }
+/* The serif is for whole quotes that stand alone (Joseph's, a reader's, a review). Never mix it into a bold heading: it is too light beside those letters. */
 /* Emphasis. *words* in the text files keep the same bold letters and change colour: electric blue on dark, royal blue on light, sky on blue, the book's own colour on a book page, ==words== get a highlighter stroke that is drawn as you scroll. One per heading. */
 :root { --pop: var(--royal); --pen: #F9C7A6; }
 .front, .hero, .t-midnight { --pop: var(--electric); } .t-royal { --pop: var(--sky); } .t-sky { --pop: var(--royal); } .t-ember, .maker { --pop: currentColor; }
 .world { --pop: var(--royal); --pen: color-mix(in oklab, var(--royal) 22%, #fff); } .world .t-royal, .world.t-royal { --pop: var(--pop-on, var(--midnight)); --pen: var(--accent-2); } .world .t-midnight { --pop: var(--pop-on, color-mix(in oklab, var(--royal) 82%, #fff)); }
-em { font-style: normal; color: var(--pop); } p em { font-weight: var(--w-title); }
+em { font-style: normal; color: var(--pop); } p em { font-weight: var(--w-title); } .maker em { font-style: italic; }
 .p-head em { color: inherit; }
 mark { color: inherit; padding: .04em .22em .1em; margin-inline: -.1em; border-radius: .3em; background: linear-gradient(var(--pen) 0 0) 0 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @supports (animation-timeline: view()) { @media screen and (prefers-reduced-motion: no-preference) {
@@ -320,7 +323,7 @@ html { scroll-padding-top: 92px; }
 /* maker */
 .maker { background: var(--bg); color: var(--ink); }
 .maker-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col); row-gap: 40px; align-items: end; max-width: 1920px; margin: auto; padding: var(--gap) var(--pin); }
-.maker blockquote { font-size: clamp(32px, 4.3vw, 68px); font-weight: var(--w-title); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.maker blockquote { font: 400 clamp(38px, 5.2vw, 84px)/1.02 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
 .maker p { color: var(--soft); margin-bottom: 10px; }
 .maker .text-link { color: var(--ink); }
 
@@ -434,7 +437,7 @@ html { scroll-padding-top: 92px; }
 .deck.on li::before { content: none; } .deck.on li > span { display: none; } .deck.on li > div:not(.deck-no) { display: contents; }
 .deck.on li :is(h3, h4), .deck.on li:hover :is(h3, h4) { color: var(--ink); animation: none; font-size: clamp(21px, 1.8vw, 28px); font-weight: var(--w-title); margin: 0 0 8px; }
 .deck.on li p, .deck.on li:hover p { color: var(--soft); font-size: clamp(17px, 1.35vw, 21px); max-width: 30em; }
-.deck.on li p.hook, .deck.on li:hover p.hook { display: block; margin-block: auto; padding-block: 18px; color: var(--ink); max-width: 11em; font-size: clamp(30px, 3.7vw, 58px); font-weight: var(--w-title); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.deck.on li p.hook, .deck.on li:hover p.hook { display: block; margin-block: auto; padding-block: 18px; color: var(--ink); max-width: 11em; font: 400 clamp(36px, 4.7vw, 76px)/1 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
 .deck-no { position: relative; display: grid; place-items: center; width: clamp(64px, 6vw, 92px); aspect-ratio: 1; margin: -6px 0 0 -8px; flex: none; }
 .deck-no .star { grid-area: 1 / 1; color: var(--shape); transition: rotate 1.2s var(--glide); rotate: -72deg; } .deck-no b { grid-area: 1 / 1; z-index: 1; font-weight: var(--w-title); font-size: clamp(20px, 1.8vw, 28px); } .now .deck-no .star { rotate: 0deg; }
 .deck:not(.on) .deck-no { display: none; }
@@ -498,7 +501,7 @@ html { scroll-padding-top: 92px; }
 .fit li .star { position: absolute; left: 0; top: 14px; width: 28px; color: var(--ember); }
 .fit .not li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--soft); }
 .reviews { display: grid; gap: 48px; padding-block: var(--gap); }
-.reviews blockquote { font-size: clamp(24px, 2.8vw, 42px); font-weight: var(--w-title); line-height: 1.15; letter-spacing: -.025em; max-width: 22em; }
+.reviews blockquote { font: 400 clamp(28px, 3.4vw, 52px)/1.1 "Instrument Serif", Georgia, serif; max-width: 22em; }
 .reviews figcaption { margin-top: 14px; font-weight: var(--w-title); }
 /* The offer: white ticket on the book's colour, so the price and the button have the strongest contrast on the page. */
 .offer { background: var(--bg); overflow: clip; }
