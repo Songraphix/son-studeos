@@ -570,7 +570,7 @@ html { scroll-padding-top: 92px; }
   .ticket-stub .price { font-size: 34px; } .ticket-stub .btn { min-height: 50px; width: 100%; justify-content: center; font-size: 17px; padding: 10px 14px; white-space: nowrap; } .safe, .ticket-stub p { font-size: 15px; } .kit-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .offer.on :is(.kit-art > *, .kit-text), .kit-dots button { transition: none !important; } }
-:root:has(.offer.live) .sticky { translate: 0 calc(100% + 120px); }
+@media (min-width: 761px) { :root:has(.offer.live) .sticky { translate: 0 calc(100% + 120px); } }
 
 /* a push to buy, right after a section has made its point */
 .nudge, .close { background: var(--bg); color: var(--ink); }
@@ -760,6 +760,11 @@ tbody th { width: 34%; }
   .ticket > div { padding-block: 24px 28px; } .ticket-stub { padding-top: 32px !important; gap: 12px; } .ticket-stub .price { font-size: 42px; }
   .kit-ctl { margin-top: 24px; } .kit-go { width: 52px; height: 52px; } .kit-dots { gap: 0; } .kit-dots button { flex: 0 1 28px; height: 52px; opacity: 1; translate: none !important; } .kit-dots button > * { display: none; }
   .kit-dots button::before { content: ""; width: 10px; height: 10px; border-radius: 10px; background: color-mix(in srgb, var(--midnight) 24%, transparent); transition: scale .35s var(--glide), background-color .3s ease; } .kit-dots button[aria-current]::before { scale: 1.5; background: var(--royal); }
+  /* scrolling is what moves it: the photo holds still and each item takes its turn, then the price follows */
+  .serial .kit-run { position: relative; --step: 36svh; height: calc(100svh + (var(--n) - 1) * var(--step)); }
+  .serial .kit-view { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-block: 20px calc(var(--dock-b) + 64px + 14px); }
+  .offer.on.serial .kit-art { max-width: min(100%, 340px, 100svh - 370px); } .offer.on.serial .kit-list li { gap: 22px; }
+  .serial .kit-ctl { margin: 0; } .serial .kit-go { display: none; } .serial .kit-dots { justify-content: flex-start; margin-left: -9px; pointer-events: none; } .serial .kit-dots button { height: 20px; } .serial .kit-dots button.done::before { background: var(--midnight); }
   .by-note { font-size: 16px; } .pop .by-note { padding-left: 20px; }
   .related h2 { font-size: 26px; padding-bottom: 20px; } .related { padding-block: 56px 72px; } .mini a { padding: 16px 20px 16px 16px; }
 
@@ -767,8 +772,9 @@ tbody th { width: 34%; }
   .sticky, .world.sticky { inset: auto 12px var(--dock-b); min-height: 64px; border-radius: 34px; padding: 8px 8px 8px 24px; gap: 14px; box-shadow: 0 12px 30px -14px #05081890; }
   .sticky.on { translate: 0 -64px; } :root:has(.is-down) .sticky.on { translate: 0 0; }
   .top nav { transition: height .55s var(--glide), width .55s var(--glide), translate .55s var(--glide); }
-  :root:has(.sticky.on):not(:has(:is(.deck, .offer).live)) .top.is-down nav { translate: 0 calc(100% + var(--dock-b) + 20px); }
-  :root:has(:is(.deck, .offer).live) .sticky.on { translate: 0 calc(100% + 120px); }
+  :root:has(.sticky.on):not(:has(.deck.live)) .top.is-down nav { translate: 0 calc(100% + var(--dock-b) + 20px); }
+  :root:has(.sticky.on):has(.offer.serial.live) .top nav { translate: 0 calc(100% + var(--dock-b) + 20px); } :root:has(.offer.serial.live) .sticky.on { translate: 0 0; }
+  :root:has(.deck.live) .sticky.on { translate: 0 calc(100% + 120px); }
   .sticky b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sticky p { white-space: nowrap; } .sticky p > span:not(.btn) { font-size: 20px; font-weight: var(--w-title); letter-spacing: -.02em; color: var(--ivory); }
   .sticky .usd { font-size: 16px; letter-spacing: 0; } .sticky .btn { white-space: nowrap; padding-inline: 20px; gap: 8px; }
 

@@ -151,6 +151,11 @@ for (const kit of document.querySelectorAll('[data-kit]')) {
   ctl.className = 'kit-ctl';
   ctl.innerHTML = `<button class="kit-go back" type="button" aria-label="Back">${arrow}</button><div class="kit-dots" role="group" aria-label="What you get">${rows.map(() => '<button type="button"></button>').join('')}</div><p class="kit-count" aria-live="polite"></p><button class="kit-go" type="button" aria-label="Next">${arrow}</button>`;
   listEl.after(ctl);
+  // On a phone .kit-run is as long as the items need, and .kit-view holds still inside it.
+  const run = document.createElement('div'), view = document.createElement('div');
+  run.className = 'kit-run'; view.className = 'kit-view';
+  listEl.before(run); view.append(listEl, ctl);
+  run.append(view);
   const [back, next] = ctl.querySelectorAll('.kit-go'), dots = [...ctl.querySelectorAll('.kit-dots button')], count = ctl.querySelector('.kit-count');
   const cover = document.querySelector('.p-hero .book-front img, .kit-list .leaf-book img, .kit-list .mock img');
   dots.forEach((d, i) => {
@@ -159,7 +164,7 @@ for (const kit of document.querySelectorAll('[data-kit]')) {
     const pic = rows[i].querySelector('.leaf-page > *, .slim .book-front > *') || rows[i].querySelector('.book-front > *') || cover;
     if (pic) { const c = pic.cloneNode(true); c.removeAttribute('loading'); c.setAttribute('alt', ''); d.append(c); }
   });
-  let at = -1, pinned = false;
+  let at = -1, pinned = false, serial = false;
   kit.style.setProperty('--n', n);
   const show = i => {
     if (i === at) return;
@@ -170,14 +175,22 @@ for (const kit of document.querySelectorAll('[data-kit]')) {
     back.disabled = i === 0; next.disabled = i === n - 1;
   };
   const room = () => (kit.offsetHeight - innerHeight) / n;
-  const go = i => { if (i < 0 || i >= n) return; pinned ? scrollTo({ top: kit.getBoundingClientRect().top + scrollY + (i + .5) * room() }) : show(i); };
+  const stub = kit.querySelector('.ticket-stub'), last = () => serial ? n : n - 1; // on a phone the price is the stop after the last item
+  const place = i => serial && i === n ? Math.max(place(n - 1) + 4, stub.getBoundingClientRect().bottom + scrollY - innerHeight + 88) : serial ? run.getBoundingClientRect().top + scrollY + i * (run.offsetHeight - view.offsetHeight) / (n - 1) : kit.getBoundingClientRect().top + scrollY + (i + .5) * room();
+  const go = i => { if (i < 0 || i > last()) return; serial || pinned ? scrollTo({ top: place(i), behavior: calm.matches ? 'instant' : 'smooth' }) : show(i); };
   const look = () => {
     const b = kit.getBoundingClientRect();
     kit.classList.toggle('live', b.top < innerHeight * .5 && b.bottom > innerHeight * .6);
+    if (serial) {
+      show(Math.max(0, Math.min(n - 1, Math.round((scrollY - place(0)) / (place(1) - place(0))))));
+    }
     if (pinned) show(Math.max(0, Math.min(n - 1, Math.floor(-b.top / room()))));
   };
   const stage = kit.querySelector('.kit-stage'), fit = () => {
     kit.classList.remove('pin');
+    kit.classList.toggle('serial', innerWidth <= 760);
+    serial = innerWidth <= 760 && innerHeight >= 500 && view.scrollHeight <= view.clientHeight + 1;
+    kit.classList.toggle('serial', serial);
     kit.classList.add('pin');
     pinned = innerWidth > 760 && innerHeight >= 560 && stage.scrollHeight <= stage.clientHeight + 1 && stage.firstElementChild.getBoundingClientRect().top >= stage.getBoundingClientRect().top;
     kit.classList.toggle('pin', pinned); // a phone, where the photo needs the height, or too little room: the arrows still work, the page just scrolls past
@@ -187,6 +200,46 @@ for (const kit of document.querySelectorAll('[data-kit]')) {
   show(0);
   fit();
   addEventListener('scroll', look, { passive: true });
+  // One swipe or one turn of the wheel moves one item, so nothing is skipped. Before the first and after the last, the page scrolls as normal.
+  const root = document.documentElement;
+  let busy = 0, touch = null, flick = 0, was = scrollY;
+  const goal = down => { // where this swipe should land, or null when the page should just scroll
+    if (!serial && !pinned) return null;
+    const y = scrollY, a = place(0), z = place(last());
+    if (y < a - 3 || y > z + 3 || (down ? y >= z - 3 : y <= a + 3)) return null;
+    for (let k = 0; k <= last(); k++) { const i = down ? k : last() - k, t = place(i); if (down ? t > y + 3 : t < y - 3) return i; }
+    return null;
+  };
+  const move = down => { const now = performance.now(); if (now < busy) return; const i = goal(down); if (i === null) return; busy = now + 650; go(i); };
+  addEventListener('touchstart', e => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, held: null, done: false } : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!touch || e.touches.length > 1) return;
+    const dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+    flick = performance.now();
+    if (touch.held === null && (dx || dy)) touch.held = Math.abs(dy) >= Math.abs(dx) && (performance.now() < busy || goal(dy < 0) !== null);
+    if (!touch.held) return;
+    if (e.cancelable) e.preventDefault();
+    if (!touch.done && Math.abs(dy) > 28) { touch.done = true; move(dy < 0); }
+  }, { passive: false });
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !e.deltaY || (!serial && !pinned)) return;
+    const down = e.deltaY > 0, a = place(0);
+    if (down && scrollY < a - 3 && scrollY + e.deltaY >= a) { e.preventDefault(); busy = performance.now() + 650; scrollTo({ top: a, behavior: 'instant' }); return; }
+    if (performance.now() < busy && scrollY >= a - 3 && scrollY <= place(last()) + 3) return e.preventDefault();
+    if (goal(down) === null) return;
+    e.preventDefault();
+    if (Math.abs(e.deltaY) > 3) move(down);
+  }, { passive: false });
+  // a fast flick from further up stops at the first item
+  addEventListener('scroll', () => {
+    const y = scrollY, a = serial || pinned ? place(0) : Infinity;
+    if (was < a - 3 && y > a + 3 && performance.now() - flick < 2500) {
+      root.style.overflow = 'hidden'; scrollTo({ top: a, behavior: 'instant' }); busy = performance.now() + 500;
+      setTimeout(() => { root.style.overflow = ''; }, 160);
+      was = a; return;
+    }
+    was = y;
+  }, { passive: true });
   let w = innerWidth, h = innerHeight;
   addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 120) { w = innerWidth; h = innerHeight; fit(); } });
   document.fonts?.ready.then(fit);
@@ -275,7 +328,7 @@ if (asks.length) {
 }
 const bar = document.querySelector('[data-sticky]'), act = document.querySelector('[data-buy]');
 if (bar && act) {
-  const ticket = document.querySelector('.offer');
+  const ticket = document.querySelector(innerWidth <= 760 ? '.ticket-stub' : '.offer');
   const seen = new Set();
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
